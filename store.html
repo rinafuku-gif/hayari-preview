@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hayari — 店舗 | 山梨県上野原市から。</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans-ja);
+    font-weight: 400;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: var(--space-md);
+  }
+
+  /* ── Shared editorial label ─────────────────────────── */
+  .eyebrow {
+    font-family: var(--font-serif-en);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 1px;
+    background-color: currentColor;
+    flex: none;
+  }
+
+  /* ── Header (共通) ───────────────────────────────────── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 60px; }
+  .brand { display: flex; flex-direction: column; line-height: 1; text-decoration: none; padding: 6px 0; }
+  .brand-mark { font-family: var(--font-serif-en); font-size: 26px; font-weight: 500; letter-spacing: 0.01em; color: var(--text); }
+  .brand-sub { font-family: var(--font-sans-ja); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+  .theme-toggle {
+    flex: none;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-serif-en);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 12px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .toggle-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent); flex: none; }
+
+  .site-nav { border-top: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .nav-list { display: flex; list-style: none; gap: 4px; min-width: max-content; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    font-family: var(--font-sans-ja);
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-link:hover { color: var(--text); }
+  .nav-link[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+  .nav-en { font-family: var(--font-serif-en); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin-left: 7px; }
+  .nav-link[aria-current="page"] .nav-en { color: var(--accent); }
+
+  /* ── Intro ───────────────────────────────────────────── */
+  .page-intro { padding-top: var(--space-lg); padding-bottom: var(--space-lg); }
+  .intro-h1 {
+    font-family: var(--font-serif-ja);
+    font-weight: 600;
+    font-size: clamp(28px, 7vw, 48px);
+    line-height: 1.34;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    margin-top: var(--space-md);
+    text-wrap: balance;
+  }
+  .intro-lead {
+    font-size: 15px;
+    line-height: 1.95;
+    color: var(--text-muted);
+    max-width: 56ch;
+    margin-top: var(--space-md);
+  }
+
+  /* ── Store photo ─────────────────────────────────────── */
+  .store-photo-section { padding-bottom: var(--space-lg); }
+  .image-slot {
+    position: relative;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 11px,
+      var(--surface-2) 11px,
+      var(--surface-2) 12px
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .store-photo-section .image-slot { aspect-ratio: 16 / 9; }
+  .slot-frame {
+    position: absolute;
+    inset: 14px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .slot-frame code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--accent); }
+  .slot-frame span { font-family: var(--font-sans-ja); font-size: 10px; color: var(--text-muted); }
+
+  /* ── Detail grid: info + map ─────────────────────────── */
+  .store-detail { padding-bottom: var(--space-xl); }
+  .detail-grid { display: flex; flex-direction: column; gap: var(--space-md); }
+
+  .section-eyebrow {
+    font-family: var(--font-serif-en);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: var(--space-sm);
+  }
+
+  /* info card */
+  .info-card {
+    flex: 1;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-md);
+  }
+  .info-list { list-style: none; }
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-block: var(--space-md);
+    border-bottom: 1px solid var(--border);
+  }
+  .info-row:first-child { padding-top: 0; }
+  .info-row:last-child { padding-bottom: 0; border-bottom: none; }
+  .info-label {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .info-label .ja {
+    font-family: var(--font-serif-ja);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .info-label .en {
+    font-family: var(--font-serif-en);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .info-value {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .placeholder-box {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    background-color: var(--bg);
+  }
+  .pending-tag {
+    font-family: var(--font-serif-en);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+
+  /* map */
+  .map-panel { flex: 1; display: flex; flex-direction: column; }
+  .map-slot {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface-2);
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0, transparent 31px, var(--border) 31px, var(--border) 32px),
+      repeating-linear-gradient(90deg, transparent 0, transparent 31px, var(--border) 31px, var(--border) 32px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .map-pin {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    text-align: center;
+  }
+  .map-pin .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background-color: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .map-pin code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 11px; letter-spacing: 0.06em; color: var(--accent); }
+  .map-pin span { font-family: var(--font-sans-ja); font-size: 10px; color: var(--text-muted); }
+
+  /* ── Contact CTA ─────────────────────────────────────── */
+  .contact { padding-block: var(--space-xl); border-top: 1px solid var(--border); }
+  .contact-inner {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-lg) var(--space-md);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+  .contact-h2 {
+    font-family: var(--font-serif-ja);
+    font-weight: 600;
+    font-size: clamp(20px, 5vw, 28px);
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .contact-body {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--text-muted);
+    max-width: 52ch;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0 26px;
+    font-family: var(--font-sans-ja);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--on-accent);
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-primary:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-primary .arrow { transition: transform 0.18s ease; }
+  .btn-primary:hover .arrow { transform: translateX(3px); }
+
+  /* ── Footer (共通) ───────────────────────────────────── */
+  .site-footer { border-top: 1px solid var(--border); background-color: var(--surface-2); padding-block: var(--space-lg); }
+  .footer-inner { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .footer-mark { font-family: var(--font-serif-en); font-size: 22px; font-weight: 500; color: var(--text); }
+  .footer-note { font-size: 12px; color: var(--text-muted); line-height: 1.7; max-width: 50ch; }
+  .footer-copy { font-family: var(--font-serif-en); font-size: 10px; letter-spacing: 0.1em; color: var(--text-muted); margin-top: var(--space-xs); }
+
+  /* ── Tablet / desktop ────────────────────────────────── */
+  @media (min-width: 720px) {
+    .wrap { padding-inline: var(--space-lg); }
+    .site-nav { border-top: none; overflow: visible; }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      min-height: 72px;
+    }
+    .header-row .site-nav { flex: 1; }
+    .header-row .nav-list { justify-content: flex-end; min-width: 0; }
+    .contact-inner { padding: var(--space-lg); flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-lg); }
+    .contact-inner .contact-text { flex: 1; }
+  }
+
+  @media (min-width: 880px) {
+    .detail-grid { flex-direction: row; align-items: stretch; gap: var(--space-lg); }
+    .detail-grid .info-card { flex: 1 1 42%; }
+    .detail-grid .map-panel { flex: 1 1 58%; }
+    .map-panel .map-slot { aspect-ratio: auto; flex: 1; min-height: 320px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="hayari ホーム">
+        <span class="brand-mark">hayari</span>
+        <span class="brand-sub">Natural Craft Sausage</span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="ライト・ダーク切替">
+        <span class="toggle-dot" aria-hidden="true"></span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="products.html">商品<span class="nav-en">Products</span></a></li>
+        <li><a class="nav-link" href="craft.html">こだわり<span class="nav-en">Craft</span></a></li>
+        <li><a class="nav-link" href="story.html">物語<span class="nav-en">Story</span></a></li>
+        <li><a class="nav-link" href="#" aria-current="page">店舗<span class="nav-en">Store</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Intro ── -->
+  <section class="page-intro">
+    <div class="wrap">
+      <span class="eyebrow">Store · 店舗</span>
+      <h1 class="intro-h1">山梨県上野原市から。</h1>
+      <p class="intro-lead">ハヤリのソーセージが生まれる場所は、山梨県上野原市です。店舗の詳細は、現在準備を進めています。住所・営業時間・アクセスは、確定し次第こちらでお知らせします。</p>
+    </div>
+  </section>
+
+  <!-- ── Store photo ── -->
+  <section class="store-photo-section">
+    <div class="wrap">
+      <figure class="image-slot" aria-label="店舗写真プレースホルダ">
+        <div class="slot-frame"><code>[ store-photo ]</code><span>店舗外観・店内カット — 確定後に差し替え</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── Detail: info + map ── -->
+  <section class="store-detail">
+    <div class="wrap detail-grid">
+
+      <div class="info-card">
+        <span class="section-eyebrow">Information · 店舗情報</span>
+        <ul class="info-list">
+          <li class="info-row">
+            <div class="info-label"><span class="ja">住所</span><span class="en">Address</span></div>
+            <div class="info-value">
+              <span class="placeholder-box">[ 店舗住所 ]</span>
+              <span class="pending-tag">確定後に差し替え</span>
+            </div>
+          </li>
+          <li class="info-row">
+            <div class="info-label"><span class="ja">営業時間</span><span class="en">Hours</span></div>
+            <div class="info-value">
+              <span class="placeholder-box">[ 営業時間・定休日 ]</span>
+              <span class="pending-tag">確定後に差し替え</span>
+            </div>
+          </li>
+          <li class="info-row">
+            <div class="info-label"><span class="ja">アクセス</span><span class="en">Access</span></div>
+            <div class="info-value">
+              <span class="placeholder-box">[ 最寄駅・お車でのアクセス ]</span>
+              <span class="pending-tag">確定後に差し替え</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="map-panel">
+        <span class="section-eyebrow">Map · 地図</span>
+        <div class="map-slot" role="img" aria-label="地図プレースホルダ">
+          <div class="map-pin">
+            <span class="dot" aria-hidden="true"></span>
+            <code>[ map ]</code>
+            <span>地図を埋め込み — 確定後に差し替え</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Contact CTA ── -->
+  <section class="contact">
+    <div class="wrap">
+      <div class="contact-inner">
+        <div class="contact-text">
+          <h2 class="contact-h2">お問い合わせ</h2>
+          <p class="contact-body">ご来店のご予約や、お取り扱い・卸についてのご相談は、お問い合わせよりお受けしています。確定したご案内が整い次第、こちらでもお知らせします。</p>
+        </div>
+        <a class="btn-primary" href="#">お問い合わせ<span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-mark">hayari</span>
+    <p class="footer-note">世界の食卓を、職人の手で。引き算でつくる自然派ソーセージ。山梨県上野原市より。</p>
+    <span class="footer-copy">© 2026 hayari — Natural Craft Sausage</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var label = document.getElementById('themeLabel');
+    var KEY = 'hayari-theme';
+
+    function apply(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        label.textContent = 'Light';
+      } else {
+        root.removeAttribute('data-theme');
+        label.textContent = 'Dark';
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'dark' || saved === 'light') {
+      apply(saved);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      apply('dark');
+    } else {
+      apply('light');
+    }
+
+    btn.addEventListener('click', function () {
+      var isDark = root.hasAttribute('data-theme');
+      var next = isDark ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  })();
+</script>
+
+</body>
+</html>

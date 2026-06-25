@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap');
+
+/* ============================================================
+   ハヤリソーセージ Design System — Global Stylesheet (PREVIEW)
+   正本トークン。プレビュー用にフォントは Google Fonts CDN から読込。
+   ※本番(Phase D)では self-hosted woff2 (@font-face) を使用する。
+   ============================================================ */
+
+:root {
+  /* 自然派「燻しと素材」ライトモード — 色は実製品写真からの採色（ハヤリ固有） */
+  --bg:          #F2EDE3;
+  --surface:     #FAF7F2;
+  --surface-2:   #EDE5D8;
+  --immersion:   #2A211A;
+  --border:      #D8CDB9;
+  --text:        #2B241D;
+  --text-muted:  #6B6052;
+  --accent:      #7E5E3C;
+  --accent-hover:#6F5234;
+  --on-accent:   #FFFFFF;
+  --accent-2:    #6E6A54;
+  --highlight:   #DBC6A6;
+
+  --font-serif-en: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-serif-ja: 'Noto Serif JP', 'Yu Mincho', serif;
+  --font-sans-ja:  'Noto Sans JP', 'Hiragino Sans', sans-serif;
+
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+
+  --radius: 2px;
+  --radius-sm: 4px;
+}
+
+[data-theme="dark"] {
+  /* 熾火モード — 燻しアンバー地・キャラメルを ember へ */
+  --bg:          #1E1813;
+  --surface:     #2A211A;
+  --surface-2:   #3D2F22;
+  --immersion:   #150F0A;
+  --border:      #4A3829;
+  --text:        #F2EDE3;
+  --text-muted:  #B8A898;
+  --accent:      #C68A52;
+  --accent-hover:#D4985F;
+  --on-accent:   #1E1813;
+  --accent-2:    #6E6A54;
+  --highlight:   #5C4A36;
+}

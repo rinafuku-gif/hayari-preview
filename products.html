@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hayari — 商品一覧 | 世界の知恵を、一本に。</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans-ja);
+    font-weight: 400;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: var(--space-md);
+  }
+
+  /* ── Shared editorial label ─────────────────────────── */
+  .eyebrow {
+    font-family: var(--font-serif-en);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 1px;
+    background-color: currentColor;
+    flex: none;
+  }
+
+  /* ── Header (top page と共通) ────────────────────────── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    min-height: 60px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    text-decoration: none;
+    padding: 6px 0;
+  }
+  .brand-mark {
+    font-family: var(--font-serif-en);
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+  .brand-sub {
+    font-family: var(--font-sans-ja);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .theme-toggle {
+    flex: none;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-serif-en);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 12px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .toggle-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    flex: none;
+  }
+
+  .site-nav {
+    border-top: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .nav-list {
+    display: flex;
+    list-style: none;
+    gap: 4px;
+    min-width: max-content;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    font-family: var(--font-sans-ja);
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-link:hover { color: var(--text); }
+  .nav-link[aria-current="page"] {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+  .nav-en {
+    font-family: var(--font-serif-en);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-left: 7px;
+  }
+  .nav-link[aria-current="page"] .nav-en { color: var(--accent); }
+
+  /* ── Page intro ──────────────────────────────────────── */
+  .page-intro { padding-top: var(--space-lg); padding-bottom: var(--space-md); }
+  .intro-h1 {
+    font-family: var(--font-serif-ja);
+    font-weight: 600;
+    font-size: clamp(28px, 7vw, 48px);
+    line-height: 1.34;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    margin-top: var(--space-md);
+    text-wrap: balance;
+  }
+  .intro-lead {
+    font-size: 15px;
+    line-height: 1.95;
+    color: var(--text-muted);
+    max-width: 56ch;
+    margin-top: var(--space-md);
+  }
+
+  /* lineup notice */
+  .lineup-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: var(--space-lg);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--accent);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+  }
+  .lineup-note .tag-mono {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    white-space: nowrap;
+    padding-top: 1px;
+  }
+  .lineup-note p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* ── Category section ────────────────────────────────── */
+  .cat-section { padding-block: var(--space-lg); border-top: 1px solid var(--border); }
+  .cat-section:first-of-type { border-top: none; }
+  .cat-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-md);
+  }
+  .cat-num {
+    font-family: var(--font-serif-en);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+  .cat-name {
+    font-family: var(--font-serif-ja);
+    font-size: clamp(20px, 5vw, 26px);
+    font-weight: 600;
+    color: var(--text);
+  }
+  .cat-en {
+    font-family: var(--font-serif-en);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .cat-desc {
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 60ch;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  /* ── Product card ────────────────────────────────────── */
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.18s ease, box-shadow 0.2s ease;
+  }
+  .product-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--text) 10%, transparent);
+  }
+
+  .product-photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background-color: var(--surface-2);
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 10px,
+      var(--bg) 10px,
+      var(--bg) 11px
+    );
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-frame {
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .photo-frame code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .photo-frame span {
+    font-family: var(--font-sans-ja);
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-sm);
+  }
+
+  /* Category tags — Product Card コンポーネント準拠 */
+  .tag {
+    align-self: flex-start;
+    font-family: var(--font-serif-en);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+  }
+  .tag-modern { color: var(--on-accent); background-color: var(--accent-2); }
+  .tag-world  { color: var(--on-accent); background-color: var(--accent); }
+  .tag-alt    { color: var(--text-muted); border: 1px solid var(--border); }
+
+  .product-name {
+    font-family: var(--font-serif-ja);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .product-desc {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--border);
+  }
+  .product-price {
+    font-family: var(--font-serif-en);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  .detail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-family: var(--font-sans-ja);
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+    transition: gap 0.18s ease, color 0.15s ease;
+  }
+  .detail-link .arrow { transition: transform 0.18s ease; }
+  .detail-link:hover { color: var(--accent-hover); }
+  .detail-link:hover .arrow { transform: translateX(3px); }
+
+  /* ── Footer (top page と共通) ────────────────────────── */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background-color: var(--surface-2);
+    padding-block: var(--space-lg);
+    margin-top: var(--space-lg);
+  }
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .footer-mark {
+    font-family: var(--font-serif-en);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .footer-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 50ch;
+  }
+  .footer-copy {
+    font-family: var(--font-serif-en);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-top: var(--space-xs);
+  }
+
+  /* ── Tablet / desktop ────────────────────────────────── */
+  @media (min-width: 560px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+  }
+  @media (min-width: 720px) {
+    .wrap { padding-inline: var(--space-lg); }
+    .site-nav { border-top: none; overflow: visible; }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      min-height: 72px;
+    }
+    .header-row .site-nav { flex: 1; }
+    .header-row .nav-list { justify-content: flex-end; min-width: 0; }
+  }
+  @media (min-width: 960px) {
+    .product-grid { grid-template-columns: repeat(4, 1fr); }
+    .product-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="hayari ホーム">
+        <span class="brand-mark">hayari</span>
+        <span class="brand-sub">Natural Craft Sausage</span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="ライト・ダーク切替">
+        <span class="toggle-dot" aria-hidden="true"></span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="#" aria-current="page">商品<span class="nav-en">Products</span></a></li>
+        <li><a class="nav-link" href="craft.html">こだわり<span class="nav-en">Craft</span></a></li>
+        <li><a class="nav-link" href="story.html">物語<span class="nav-en">Story</span></a></li>
+        <li><a class="nav-link" href="store.html">店舗<span class="nav-en">Store</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Intro ── -->
+  <section class="page-intro">
+    <div class="wrap">
+      <span class="eyebrow">Products · 商品一覧</span>
+      <h1 class="intro-h1">世界の知恵を、一本に。</h1>
+      <p class="intro-lead">自然派ソーセージを土台に、ハヤリの商品は三つの方向へ広がります。土地の物語を写す「現代」、34カ国の伝統に学ぶ「世界」、枠を超えて挑む「オルタナティブ」。それぞれの一本に、引き算でしか出せない美味しさを込めています。</p>
+      <div class="lineup-note">
+        <span class="tag-mono">[ lineup ]</span>
+        <p>商品名・写真・価格はラインナップ確定後に差し替えます。下記は構成プレビューです。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 01 現代 ── -->
+  <section class="cat-section">
+    <div class="wrap">
+      <div class="cat-head">
+        <span class="cat-num">01</span>
+        <h2 class="cat-name">現代</h2>
+        <span class="cat-en">Modern</span>
+        <p class="cat-desc">土地の風景や暮らしを写し取り、つくり手の技を次の世代へ手渡す定番のライン。</p>
+      </div>
+      <div class="product-grid cols-3">
+
+        <article class="product-card">
+          <div class="product-photo" role="img" aria-label="商品写真プレースホルダ">
+            <div class="photo-frame"><code>[ product-photo ]</code><span>差し替え予定</span></div>
+          </div>
+          <div class="product-info">
+            <span class="tag tag-modern">現代 / Modern</span>
+            <p class="product-name">[ 商品名 ]</p>
+            <p class="product-desc">土地の素材を活かした、自然派製法の定番ソーセージ。</p>
+            <div class="product-footer">
+              <span class="product-price">¥ ——</span>
+              <a class="detail-link" href="#">詳しく見る<span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-photo" role="img" aria-label="商品写真プレースホルダ">
+            <div class="photo-frame"><code>[ product-photo ]</code><span>差し替え予定</span></div>
+          </div>
+          <div class="product-info">
+            <span class="tag tag-modern">現代 / Modern</span>
+            <p class="product-name">[ 商品名 ]</p>
+            <p class="product-desc">ハーブと粗挽きの食感を、引き算で整えた一本。</p>
+            <div class="product-footer">
+              <span class="product-price">¥ ——</span>
+              <a class="detail-link" href="#">詳しく見る<span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-photo" role="img" aria-label="商品写真プレースホルダ">
+            <div class="photo-frame"><code>[ product-photo ]</code><span>差し替え予定</span></div>
+          </div>
+          <div class="product-info">
+            <span class="tag tag-modern">現代 / Modern</span>
+            <p class="product-name">[ 商品名 ]</p>
+            <p class="product-desc">毎日の食卓になじむ、やさしい味わいの定番。</p>
+            <div class="product-footer">
+              <span class="product-price">¥ ——</span>
+              <a class="detail-link" href="#">詳しく見る<span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 02 世界 ── -->
+  <section class="cat-section">
+    <div class="wrap">
+      <div class="cat-head">
+        <span class="cat-num">02</span>
+        <h2 class="cat-name">世界</h2>
+        <span class="cat-en">World</span>
+        <p class="cat-desc">34カ国・300種類以上の伝統レシピをリスペクトし、現代に再現するライン。</p>
+      </div>
+      <div class="product-grid">
+
+        <article class="product-card">
+          <div class="product-photo" role="img" aria-label="商品写真プレースホルダ">
+            <div class="photo-frame"><code>[ product-photo ]</code><span>差し替え予定</span></div>
+          </div>
+          <div class="product-info">
+            <span class="tag tag-world">世界 / World</span>
+            <p class="product-name">[ 商品名 ]</p>
+            <p class="product-desc">ヨーロッパの伝統製法を、現代の食卓に再現。</p>
+            <div class="product-footer">
+              <span class="product-price">¥ ——</span>
+              <a class="detail-link" href="#">詳しく見る<span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-photo" role="img" aria-label="商品写真プレースホルダ">
+            <div class="photo-frame"><code>[ product-photo ]</code><span>差し替え予定</span></div>
+          </div>
+          <div class="product-info">
+            <span class="tag tag-world">世界 / World</span>
+            <p class="product-name">[ 商品名 ]</p>
+            <p class="product-desc">アジアの香辛料を効かせた、刺激のある一本。</p>
+            <div class="product-footer">
+              <span class="product-price">¥ ——</span>
+              <a class="detail-link" href="#">詳しく見る<span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-photo" role="img" aria-label="商品写真プレースホルダ">
+            <div class="photo-frame"><code>[ product-photo ]</code><span>差し替え予定</span></div>
+          </div>
+          <div class="product-info">
+            <span class="tag tag-world">世界 / World</span>
+            <p class="product-name">[ 商品名 ]</p>
+            <p class="product-desc">地中海のハーブを束ねた、香り高い味わい。</p>
+            <div class="product-footer">
+              <span class="product-price">¥ ——</span>
+              <a class="detail-link" href="#">詳しく見る<span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-photo" role="img" aria-label="商品写真プレースホルダ">
+            <div class="photo-frame"><code>[ product-photo ]</code><span>差し替え予定</span></div>
+          </div>
+          <div class="product-info">
+            <span class="tag tag-world">世界 / World</span>
+            <p class="product-name">[ 商品名 ]</p>
+            <p class="product-desc">中南米のスパイスを取り入れた、力強い一本。</p>
+            <div class="product-footer">
+              <span class="product-price">¥ ——</span>
+              <a class="detail-link" href="#">詳しく見る<span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 オルタナティブ ── -->
+  <section class="cat-section">
+    <div class="wrap">
+      <div class="cat-head">
+        <span class="cat-num">03</span>
+        <h2 class="cat-name">オルタナティブ</h2>
+        <span class="cat-en">Alternative</span>
+        <p class="cat-desc">魚介やチョコレートなど、ソーセージの枠を超えた自由な創作のライン。</p>
+      </div>
+      <div class="product-grid cols-3">
+
+        <article class="product-card">
+          <div class="product-photo" role="img" aria-label="商品写真プレースホルダ">
+            <div class="photo-frame"><code>[ product-photo ]</code><span>差し替え予定</span></div>
+          </div>
+          <div class="product-info">
+            <span class="tag tag-alt">オルタナ / Alt</span>
+            <p class="product-name">[ 商品名 ]</p>
+            <p class="product-desc">魚介の旨みを閉じ込めた、海からの一本。</p>
+            <div class="product-footer">
+              <span class="product-price">¥ ——</span>
+              <a class="detail-link" href="#">詳しく見る<span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-photo" role="img" aria-label="商品写真プレースホルダ">
+            <div class="photo-frame"><code>[ product-photo ]</code><span>差し替え予定</span></div>
+          </div>
+          <div class="product-info">
+            <span class="tag tag-alt">オルタナ / Alt</span>
+            <p class="product-name">[ 商品名 ]</p>
+            <p class="product-desc">チョコレートを合わせた、甘い驚きのデザート系。</p>
+            <div class="product-footer">
+              <span class="product-price">¥ ——</span>
+              <a class="detail-link" href="#">詳しく見る<span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-photo" role="img" aria-label="商品写真プレースホルダ">
+            <div class="photo-frame"><code>[ product-photo ]</code><span>差し替え予定</span></div>
+          </div>
+          <div class="product-info">
+            <span class="tag tag-alt">オルタナ / Alt</span>
+            <p class="product-name">[ 商品名 ]</p>
+            <p class="product-desc">野菜や穀物を主役にした、新しい食感の試み。</p>
+            <div class="product-footer">
+              <span class="product-price">¥ ——</span>
+              <a class="detail-link" href="#">詳しく見る<span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-mark">hayari</span>
+    <p class="footer-note">世界の食卓を、職人の手で。引き算でつくる自然派ソーセージ。山梨県上野原市より。</p>
+    <span class="footer-copy">© 2026 hayari — Natural Craft Sausage</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var label = document.getElementById('themeLabel');
+    var KEY = 'hayari-theme';
+
+    function apply(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        label.textContent = 'Light';
+      } else {
+        root.removeAttribute('data-theme');
+        label.textContent = 'Dark';
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'dark' || saved === 'light') {
+      apply(saved);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      apply('dark');
+    } else {
+      apply('light');
+    }
+
+    btn.addEventListener('click', function () {
+      var isDark = root.hasAttribute('data-theme');
+      var next = isDark ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  })();
+</script>
+
+</body>
+</html>

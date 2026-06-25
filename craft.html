@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hayari — こだわり | 引き算で、本物に近づく。</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans-ja);
+    font-weight: 400;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: var(--space-md);
+  }
+
+  /* ── Shared editorial label ─────────────────────────── */
+  .eyebrow {
+    font-family: var(--font-serif-en);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 1px;
+    background-color: currentColor;
+    flex: none;
+  }
+
+  /* ── Header (共通) ───────────────────────────────────── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    min-height: 60px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    text-decoration: none;
+    padding: 6px 0;
+  }
+  .brand-mark {
+    font-family: var(--font-serif-en);
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+  .brand-sub {
+    font-family: var(--font-sans-ja);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .theme-toggle {
+    flex: none;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-serif-en);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 12px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .toggle-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent); flex: none; }
+
+  .site-nav { border-top: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .nav-list { display: flex; list-style: none; gap: 4px; min-width: max-content; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    font-family: var(--font-sans-ja);
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-link:hover { color: var(--text); }
+  .nav-link[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+  .nav-en {
+    font-family: var(--font-serif-en);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-left: 7px;
+  }
+  .nav-link[aria-current="page"] .nav-en { color: var(--accent); }
+
+  /* ── Intro ───────────────────────────────────────────── */
+  .page-intro { padding-top: var(--space-lg); padding-bottom: var(--space-md); }
+  .intro-h1 {
+    font-family: var(--font-serif-ja);
+    font-weight: 600;
+    font-size: clamp(28px, 7vw, 48px);
+    line-height: 1.34;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    margin-top: var(--space-md);
+    text-wrap: balance;
+  }
+  .intro-lead {
+    font-size: 15px;
+    line-height: 1.95;
+    color: var(--text-muted);
+    max-width: 56ch;
+    margin-top: var(--space-md);
+  }
+
+  /* ── Craft section (alternating) ─────────────────────── */
+  .craft-section { padding-block: var(--space-xl); border-top: 1px solid var(--border); }
+  .craft-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+  .craft-text { display: flex; flex-direction: column; align-items: flex-start; }
+  .craft-num {
+    font-family: var(--font-serif-en);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-sm);
+  }
+  .craft-h2 {
+    font-family: var(--font-serif-ja);
+    font-weight: 600;
+    font-size: clamp(22px, 5.5vw, 32px);
+    line-height: 1.4;
+    color: var(--text);
+    margin-top: var(--space-xs);
+  }
+  .craft-body {
+    font-size: 14px;
+    line-height: 1.95;
+    color: var(--text-muted);
+    max-width: 50ch;
+    margin-top: var(--space-md);
+  }
+  .craft-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-lg);
+    list-style: none;
+  }
+  .craft-tags li {
+    font-family: var(--font-serif-en);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 5px 10px;
+  }
+
+  /* image slot */
+  .craft-media { width: 100%; }
+  .image-slot {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 11px,
+      var(--surface-2) 11px,
+      var(--surface-2) 12px
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slot-frame {
+    position: absolute;
+    inset: 14px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .slot-frame code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .slot-frame span {
+    font-family: var(--font-sans-ja);
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  /* ── 燻し immersion band ─────────────────────────────── */
+  /* data-theme="dark" をローカルに付与し、両モードで暖白テキストを担保 */
+  .craft-immersion {
+    background-color: var(--immersion);
+    color: var(--text);
+    border-top: none;
+    position: relative;
+  }
+  .craft-immersion .eyebrow { color: var(--accent); }
+  .craft-immersion .craft-h2 { color: var(--text); }
+  .craft-immersion .craft-body { color: var(--text-muted); }
+  .craft-immersion .image-slot { background-color: var(--surface); }
+  .band-kicker {
+    font-family: var(--font-serif-en);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: var(--space-sm);
+  }
+
+  /* ── Footer (共通) ───────────────────────────────────── */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background-color: var(--surface-2);
+    padding-block: var(--space-lg);
+  }
+  .footer-inner { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .footer-mark { font-family: var(--font-serif-en); font-size: 22px; font-weight: 500; color: var(--text); }
+  .footer-note { font-size: 12px; color: var(--text-muted); line-height: 1.7; max-width: 50ch; }
+  .footer-copy { font-family: var(--font-serif-en); font-size: 10px; letter-spacing: 0.1em; color: var(--text-muted); margin-top: var(--space-xs); }
+
+  /* ── Tablet / desktop ────────────────────────────────── */
+  @media (min-width: 720px) {
+    .wrap { padding-inline: var(--space-lg); }
+    .site-nav { border-top: none; overflow: visible; }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      min-height: 72px;
+    }
+    .header-row .site-nav { flex: 1; }
+    .header-row .nav-list { justify-content: flex-end; min-width: 0; }
+  }
+
+  @media (min-width: 900px) {
+    .craft-grid {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-xl);
+    }
+    .craft-grid .craft-text { flex: 1 1 46%; }
+    .craft-grid .craft-media { flex: 1 1 54%; }
+    .craft-grid.reverse { flex-direction: row-reverse; }
+    .craft-media .image-slot { max-width: 520px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="hayari ホーム">
+        <span class="brand-mark">hayari</span>
+        <span class="brand-sub">Natural Craft Sausage</span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="ライト・ダーク切替">
+        <span class="toggle-dot" aria-hidden="true"></span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="products.html">商品<span class="nav-en">Products</span></a></li>
+        <li><a class="nav-link" href="#" aria-current="page">こだわり<span class="nav-en">Craft</span></a></li>
+        <li><a class="nav-link" href="story.html">物語<span class="nav-en">Story</span></a></li>
+        <li><a class="nav-link" href="store.html">店舗<span class="nav-en">Store</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Intro ── -->
+  <section class="page-intro">
+    <div class="wrap">
+      <span class="eyebrow">Craft · こだわり</span>
+      <h1 class="intro-h1">引き算で、本物に近づく。</h1>
+      <p class="intro-lead">中身も外側も、余計なものを足さない。素材の力を信じて削ぎ落とし、できることとできないことを正直に伝える。ハヤリのモノづくりは、足し算ではなく引き算で本物に近づいていきます。</p>
+    </div>
+  </section>
+
+  <!-- ── 01 引き算製法 ── -->
+  <section class="craft-section">
+    <div class="wrap craft-grid">
+      <div class="craft-text">
+        <span class="craft-num">01 / 引き算製法</span>
+        <span class="eyebrow">Subtraction</span>
+        <h2 class="craft-h2">結着剤に頼らない。</h2>
+        <p class="craft-body">多くのソーセージが食感や歩留まりのために使う結着剤（リン酸塩）を、ハヤリは使いません。代わりに、新鮮な素材そのものの力で練り上げ、ぷりっとした食感を引き出します。足すのではなく削ることで、素材本来の味が前に出てきます。</p>
+        <ul class="craft-tags">
+          <li>リン酸塩 不使用</li>
+          <li>素材の力</li>
+          <li>ぷりっとした食感</li>
+        </ul>
+      </div>
+      <div class="craft-media">
+        <figure class="image-slot" aria-label="こだわり写真プレースホルダ">
+          <div class="slot-frame"><code>[ craft-image ]</code><span>製法カット — 差し替え予定</span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 02 ごまかさない開示（燻し immersion 帯） ── -->
+  <section class="craft-section craft-immersion" data-theme="dark">
+    <div class="wrap craft-grid reverse">
+      <div class="craft-text">
+        <span class="band-kicker">Smoked · 誠実な現在地</span>
+        <span class="craft-num">02 / ごまかさない開示</span>
+        <h2 class="craft-h2">できないことも、隠さない。</h2>
+        <p class="craft-body">私たちは100%の理想を掲げません。たとえば脱プラスチックは、まだ完全には叶わないのが正直なところです。それでも植物由来の包材を取り入れるなど、いまできる限界の引き算を一つずつ進めています。できたことも、できていないことも、現在地をそのままお伝えします。</p>
+        <ul class="craft-tags">
+          <li>植物由来 包材</li>
+          <li>いまできる限界</li>
+          <li>現在地のオープン発信</li>
+        </ul>
+      </div>
+      <div class="craft-media">
+        <figure class="image-slot" aria-label="こだわり写真プレースホルダ">
+          <div class="slot-frame"><code>[ craft-image ]</code><span>包材カット — 差し替え予定</span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 小さな循環 ── -->
+  <section class="craft-section">
+    <div class="wrap craft-grid">
+      <div class="craft-text">
+        <span class="craft-num">03 / 小さな循環</span>
+        <span class="eyebrow">Small Loop</span>
+        <h2 class="craft-h2">眠った素材を、もう一度。</h2>
+        <p class="craft-body">形が規格に合わないだけで使われない食材や、地域で眠っている素材があります。ハヤリはそうした素材を一本に活かし、食品ロスを少しでも減らす小さな循環をつくります。引き算とは、捨てない工夫でもあります。</p>
+        <ul class="craft-tags">
+          <li>規格外 食材</li>
+          <li>地域の素材</li>
+          <li>食品ロス削減</li>
+        </ul>
+      </div>
+      <div class="craft-media">
+        <figure class="image-slot" aria-label="こだわり写真プレースホルダ">
+          <div class="slot-frame"><code>[ craft-image ]</code><span>素材カット — 差し替え予定</span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-mark">hayari</span>
+    <p class="footer-note">世界の食卓を、職人の手で。引き算でつくる自然派ソーセージ。山梨県上野原市より。</p>
+    <span class="footer-copy">© 2026 hayari — Natural Craft Sausage</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var label = document.getElementById('themeLabel');
+    var KEY = 'hayari-theme';
+
+    function apply(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        label.textContent = 'Light';
+      } else {
+        root.removeAttribute('data-theme');
+        label.textContent = 'Dark';
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'dark' || saved === 'light') {
+      apply(saved);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      apply('dark');
+    } else {
+      apply('light');
+    }
+
+    btn.addEventListener('click', function () {
+      var isDark = root.hasAttribute('data-theme');
+      var next = isDark ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  })();
+</script>
+
+</body>
+</html>

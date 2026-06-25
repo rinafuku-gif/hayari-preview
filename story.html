@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hayari — 物語 | 一本の筒に、物語を詰めて。</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans-ja);
+    font-weight: 400;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: var(--space-md);
+  }
+
+  /* ── Shared editorial label ─────────────────────────── */
+  .eyebrow {
+    font-family: var(--font-serif-en);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 1px;
+    background-color: currentColor;
+    flex: none;
+  }
+
+  /* ── Header (共通) ───────────────────────────────────── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    min-height: 60px;
+  }
+  .brand { display: flex; flex-direction: column; line-height: 1; text-decoration: none; padding: 6px 0; }
+  .brand-mark { font-family: var(--font-serif-en); font-size: 26px; font-weight: 500; letter-spacing: 0.01em; color: var(--text); }
+  .brand-sub { font-family: var(--font-sans-ja); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+  .theme-toggle {
+    flex: none;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-serif-en);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 12px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .toggle-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent); flex: none; }
+
+  .site-nav { border-top: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .nav-list { display: flex; list-style: none; gap: 4px; min-width: max-content; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    font-family: var(--font-sans-ja);
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-link:hover { color: var(--text); }
+  .nav-link[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+  .nav-en { font-family: var(--font-serif-en); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin-left: 7px; }
+  .nav-link[aria-current="page"] .nav-en { color: var(--accent); }
+
+  /* ── Intro ───────────────────────────────────────────── */
+  .page-intro { padding-top: var(--space-lg); padding-bottom: var(--space-lg); }
+  .intro-h1 {
+    font-family: var(--font-serif-ja);
+    font-weight: 600;
+    font-size: clamp(28px, 7vw, 48px);
+    line-height: 1.34;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    margin-top: var(--space-md);
+    text-wrap: balance;
+  }
+  .intro-lead {
+    font-size: 15px;
+    line-height: 1.95;
+    color: var(--text-muted);
+    max-width: 56ch;
+    margin-top: var(--space-md);
+  }
+
+  /* ── Story chapters (light, alternating) ─────────────── */
+  .story-chapter { padding-block: var(--space-xl); border-top: 1px solid var(--border); }
+  .story-grid { display: flex; flex-direction: column; gap: var(--space-lg); }
+  .story-text { display: flex; flex-direction: column; align-items: flex-start; }
+  .chapter-num {
+    font-family: var(--font-serif-en);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-sm);
+  }
+  .chapter-kicker {
+    font-family: var(--font-serif-en);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: var(--space-sm);
+  }
+  .chapter-h2 {
+    font-family: var(--font-serif-ja);
+    font-weight: 600;
+    font-size: clamp(22px, 5.5vw, 32px);
+    line-height: 1.42;
+    color: var(--text);
+  }
+  .chapter-body {
+    font-family: var(--font-serif-ja);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 2.05;
+    color: var(--text-muted);
+    max-width: 52ch;
+    margin-top: var(--space-md);
+  }
+
+  /* image slot */
+  .story-media { width: 100%; }
+  .image-slot {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 11px,
+      var(--surface-2) 11px,
+      var(--surface-2) 12px
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slot-frame {
+    position: absolute;
+    inset: 14px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .slot-frame code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--accent); }
+  .slot-frame span { font-family: var(--font-sans-ja); font-size: 10px; color: var(--text-muted); }
+
+  /* ── 深い燻し immersion band ─────────────────────────── */
+  /* data-theme="dark" をローカルに付与し、両モードで暖白テキストを担保 */
+  .story-band {
+    background-color: var(--immersion);
+    color: var(--text);
+    border-top: none;
+    padding-block: var(--space-xl);
+  }
+  .band-center {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+  .band-mark {
+    font-family: var(--font-serif-en);
+    font-size: 72px;
+    line-height: 0.5;
+    color: var(--accent);
+    opacity: 0.25;
+    display: block;
+    margin-bottom: var(--space-md);
+    user-select: none;
+  }
+
+  /* ── Brand message quote ─────────────────────────────── */
+  .brand-quote { padding-block: var(--space-xl); }
+  .brand-quote-inner { max-width: 720px; margin-inline: auto; }
+  .quote-text {
+    font-family: var(--font-serif-ja);
+    font-weight: 600;
+    font-size: clamp(20px, 5vw, 30px);
+    line-height: 1.85;
+    color: var(--text);
+    margin-top: var(--space-md);
+    text-wrap: balance;
+  }
+  .quote-cite {
+    display: block;
+    font-family: var(--font-serif-en);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-top: var(--space-lg);
+  }
+
+  /* ── Footer (共通) ───────────────────────────────────── */
+  .site-footer { border-top: 1px solid var(--border); background-color: var(--surface-2); padding-block: var(--space-lg); }
+  .footer-inner { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .footer-mark { font-family: var(--font-serif-en); font-size: 22px; font-weight: 500; color: var(--text); }
+  .footer-note { font-size: 12px; color: var(--text-muted); line-height: 1.7; max-width: 50ch; }
+  .footer-copy { font-family: var(--font-serif-en); font-size: 10px; letter-spacing: 0.1em; color: var(--text-muted); margin-top: var(--space-xs); }
+
+  /* ── Tablet / desktop ────────────────────────────────── */
+  @media (min-width: 720px) {
+    .wrap { padding-inline: var(--space-lg); }
+    .site-nav { border-top: none; overflow: visible; }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      min-height: 72px;
+    }
+    .header-row .site-nav { flex: 1; }
+    .header-row .nav-list { justify-content: flex-end; min-width: 0; }
+  }
+
+  @media (min-width: 900px) {
+    .story-grid {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-xl);
+    }
+    .story-grid .story-text { flex: 1 1 46%; }
+    .story-grid .story-media { flex: 1 1 54%; }
+    .story-grid.reverse { flex-direction: row-reverse; }
+    .story-media .image-slot { max-width: 520px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="hayari ホーム">
+        <span class="brand-mark">hayari</span>
+        <span class="brand-sub">Natural Craft Sausage</span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="ライト・ダーク切替">
+        <span class="toggle-dot" aria-hidden="true"></span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="products.html">商品<span class="nav-en">Products</span></a></li>
+        <li><a class="nav-link" href="craft.html">こだわり<span class="nav-en">Craft</span></a></li>
+        <li><a class="nav-link" href="#" aria-current="page">物語<span class="nav-en">Story</span></a></li>
+        <li><a class="nav-link" href="store.html">店舗<span class="nav-en">Store</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Intro ── -->
+  <section class="page-intro">
+    <div class="wrap">
+      <span class="eyebrow">Story · 物語</span>
+      <h1 class="intro-h1">一本の筒に、物語を詰めて。</h1>
+      <p class="intro-lead">ソーセージは、もともと暮らしの知恵から生まれた保存食でした。その営みを受け継ぎ、土地の風景や世界の知恵を一本に詰め込む。ハヤリの物語は、おいしいメモリースティックをめぐる物語です。</p>
+    </div>
+  </section>
+
+  <!-- ── 01 起源（深い燻し帯） ── -->
+  <section class="story-band" data-theme="dark">
+    <div class="wrap band-center">
+      <span class="band-mark" aria-hidden="true">&ldquo;</span>
+      <span class="chapter-kicker">Origin · 起源</span>
+      <h2 class="chapter-h2">命を、使い切る知恵。</h2>
+      <p class="chapter-body">ソーセージの始まりは、はるか昔にさかのぼります。自然の恵みを一滴も無駄にせず、長く保存して冬を越す。その営みは、命を大切に使い切ろうとする人々の知恵から生まれました。一本の筒は、暮らしを支えるための保存食の形だったのです。</p>
+    </div>
+  </section>
+
+  <!-- ── 02 受け継ぐもの（light） ── -->
+  <section class="story-chapter">
+    <div class="wrap story-grid">
+      <div class="story-text">
+        <span class="chapter-num">02</span>
+        <span class="chapter-kicker">Inheritance · 受け継ぐもの</span>
+        <h2 class="chapter-h2">知恵を、今へ受け継ぐ。</h2>
+        <p class="chapter-body">ハヤリが受け継ぐのは、その知恵そのものです。素材を無駄にせず、引き算で本来の力を引き出す。古くからの保存の営みを、現代の職人の手で今日の食卓へとつなぎ直しています。</p>
+      </div>
+      <div class="story-media">
+        <figure class="image-slot" aria-label="物語写真プレースホルダ">
+          <div class="slot-frame"><code>[ story-image ]</code><span>職人カット — 差し替え予定</span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 おいしいメモリースティック（深い燻し帯） ── -->
+  <section class="story-band" data-theme="dark">
+    <div class="wrap story-grid reverse">
+      <div class="story-text">
+        <span class="chapter-kicker">Memory Stick · おいしいメモリースティック</span>
+        <h2 class="chapter-h2">一本から、物語が蘇る。</h2>
+        <p class="chapter-body">土地の風景や、世界各地に伝わる知恵の物語。その一つひとつが、一本の筒の中に詰まっています。口にした瞬間、遠い土地の景色や時間が鮮やかに蘇る。ハヤリのソーセージは、まさにおいしいメモリースティックです。</p>
+      </div>
+      <div class="story-media">
+        <figure class="image-slot" aria-label="物語写真プレースホルダ">
+          <div class="slot-frame"><code>[ story-image ]</code><span>断面カット — 差し替え予定</span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 04 次世代へ（light） ── -->
+  <section class="story-chapter">
+    <div class="wrap story-grid">
+      <div class="story-text">
+        <span class="chapter-num">04</span>
+        <span class="chapter-kicker">Next · 次世代へ</span>
+        <h2 class="chapter-h2">未来に選ばれる、食のあり方を。</h2>
+        <p class="chapter-body">保存の知恵から始まった一本を、私たちは次の世代へと手渡していきます。土地と世界を、つくり手と食べ手をつなぐ。物語を詰めた一本が、これからの食のあり方を静かに形づくっていきます。</p>
+      </div>
+      <div class="story-media">
+        <figure class="image-slot" aria-label="物語写真プレースホルダ">
+          <div class="slot-frame"><code>[ story-image ]</code><span>食卓カット — 差し替え予定</span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ブランドメッセージ引用（深い燻し帯） ── -->
+  <section class="story-band brand-quote" data-theme="dark">
+    <div class="wrap brand-quote-inner">
+      <span class="eyebrow">Brand Message</span>
+      <blockquote class="quote-text">身体にすっと馴染む、おいしいメモリースティック。私たちは今日、未来に選ばれる食のあり方を形にする。</blockquote>
+      <cite class="quote-cite">— ハヤリソーセージ ブランドメッセージ</cite>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-mark">hayari</span>
+    <p class="footer-note">世界の食卓を、職人の手で。引き算でつくる自然派ソーセージ。山梨県上野原市より。</p>
+    <span class="footer-copy">© 2026 hayari — Natural Craft Sausage</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var label = document.getElementById('themeLabel');
+    var KEY = 'hayari-theme';
+
+    function apply(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        label.textContent = 'Light';
+      } else {
+        root.removeAttribute('data-theme');
+        label.textContent = 'Dark';
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'dark' || saved === 'light') {
+      apply(saved);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      apply('dark');
+    } else {
+      apply('light');
+    }
+
+    btn.addEventListener('click', function () {
+      var isDark = root.hasAttribute('data-theme');
+      var next = isDark ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  })();
+</script>
+
+</body>
+</html>
