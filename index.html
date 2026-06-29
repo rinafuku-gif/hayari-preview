@@ -3,931 +3,2104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>hayari — 世界に類を見ないソーセージを。</title>
-<link rel="stylesheet" href="styles.css">
+<title>ハヤリソーセージ — CRAFT SAUSAGE · 山梨県上野原市</title>
+<meta name="description" content="一本の筒に土地の風景と世界の知恵を詰め込む、おいしいメモリースティック。引き算でつくる自然派ソーセージ。山梨県上野原市。">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ============================================================
+   TOKENS — モノクロ + 金茶ごく僅か（ダークモード廃止・単一テーマ）
+   ============================================================ */
+:root {
+  --bg:           #FFFFFF;
+  --bg-off:       #FAFAF8;
+  --bg-off2:      #F5F5F3;
+  --ink:          #1A1A1A;
+  --ink-sub:      #6F6F6D;
+  --rule:         #E6E6E3;
+  --immersion:    #141414; /* Project Story セクション専用 */
+  --immersion-sub:#2A2A28;
+  --immersion-tx: #F0F0EE;
+  --immersion-muted: #9A9A98;
+  --gold:         #B08A00;
+  --gold-light:   #D0B000;
 
-  html { scroll-behavior: smooth; }
+  --font-serif:   'Noto Serif JP', 'Yu Mincho', '游明朝', Georgia, serif;
+  --font-sans:    'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  --font-roman:   'EB Garamond', Georgia, serif;
 
-  body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: var(--font-sans-ja);
-    font-weight: 400;
-    line-height: 1.85;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
+  --track-wide:   0.25em;
+  --track-xl:     0.4em;
 
-  .wrap {
-    width: 100%;
-    max-width: 1160px;
-    margin-inline: auto;
-    padding-inline: var(--space-md);
-  }
+  --section-py:   128px;
+  --section-py-sm:80px;
+  --container:    1080px;
+  --pad-x:        48px;
+}
 
-  /* ── Shared editorial label ─────────────────────────── */
-  .eyebrow {
-    font-family: var(--font-serif-en);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .eyebrow::before {
-    content: '';
-    display: block;
-    width: 22px;
-    height: 1px;
-    background-color: currentColor;
-    flex: none;
-  }
+/* ============================================================
+   RESET + BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
 
-  /* ── Header ──────────────────────────────────────────── */
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    min-height: 60px;
-  }
-  .brand {
-    display: flex;
-    flex-direction: column;
-    line-height: 1;
-    text-decoration: none;
-    padding: 6px 0;
-  }
-  .brand-mark {
-    font-family: var(--font-serif-en);
-    font-size: 26px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    color: var(--text);
-  }
-  .brand-sub {
-    font-family: var(--font-sans-ja);
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-top: 4px;
-  }
-  .theme-toggle {
-    flex: none;
-    min-height: 44px;
-    min-width: 44px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-family: var(--font-serif-en);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    cursor: pointer;
-    background: none;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 0 12px;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-  .toggle-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background-color: var(--accent);
-    flex: none;
-  }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
 
-  /* nav — mobile: horizontal scroll strip under brand row */
-  .site-nav {
-    border-top: 1px solid var(--border);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .site-nav::-webkit-scrollbar { display: none; }
-  .nav-list {
-    display: flex;
-    list-style: none;
-    gap: 4px;
-    min-width: max-content;
-  }
-  .nav-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    font-family: var(--font-sans-ja);
-    font-size: 13px;
-    color: var(--text-muted);
-    text-decoration: none;
-    white-space: nowrap;
-    border-bottom: 2px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-  .nav-link:hover { color: var(--text); }
-  .nav-link[aria-current="page"] {
-    color: var(--text);
-    border-bottom-color: var(--accent);
-  }
-  .nav-en {
-    font-family: var(--font-serif-en);
-    font-size: 9px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-left: 7px;
-  }
-  .nav-link[aria-current="page"] .nav-en { color: var(--accent); }
+img { display: block; max-width: 100%; }
+a   { color: inherit; text-decoration: none; }
+address { font-style: normal; }
 
-  /* ── Hero ────────────────────────────────────────────── */
-  .hero { padding-top: var(--space-lg); padding-bottom: var(--space-xl); }
-  .hero-grid {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-  }
-  .hero-text { display: flex; flex-direction: column; align-items: flex-start; }
-  .hero-h1 {
-    font-family: var(--font-serif-ja);
-    font-weight: 600;
-    font-size: clamp(30px, 8.5vw, 56px);
-    line-height: 1.32;
-    letter-spacing: 0.01em;
-    color: var(--text);
-    margin-top: var(--space-md);
-    text-wrap: balance;
-  }
-  .hero-lead {
-    font-size: 15px;
-    line-height: 1.95;
-    color: var(--text-muted);
-    max-width: 46ch;
-    margin-top: var(--space-md);
-  }
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-md);
-    margin-top: var(--space-lg);
-  }
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
 
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 50px;
-    padding: 0 26px;
-    font-family: var(--font-sans-ja);
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--on-accent);
-    background-color: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
-    text-decoration: none;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-  }
-  .btn-primary:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
+hr.rule {
+  border: none;
+  border-top: 1px solid var(--rule);
+}
 
-  .text-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 44px;
-    font-family: var(--font-sans-ja);
-    font-size: 14px;
-    color: var(--accent);
-    text-decoration: none;
-    transition: gap 0.18s ease, color 0.15s ease;
-  }
-  .text-link .arrow { transition: transform 0.18s ease; }
-  .text-link:hover { color: var(--accent-hover); }
-  .text-link:hover .arrow { transform: translateX(3px); }
+/* ============================================================
+   TYPOGRAPHY UTILS
+   ============================================================ */
+.label-sm {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+}
 
-  /* hero image placeholder */
-  .image-slot {
-    position: relative;
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background-color: var(--surface);
-    background-image: repeating-linear-gradient(
+.section-num {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+}
+.section-num::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.serif-heading {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.65;
+}
+
+/* ============================================================
+   CTA PATTERNS (ink/outline only — no color fill)
+   ============================================================ */
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-roman);
+  font-size: 11px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 4px;
+  transition: gap 0.35s ease;
+  width: fit-content;
+  min-height: 44px;
+  align-items: flex-end;
+  padding-top: 4px;
+}
+.cta-link:hover { gap: 26px; }
+.cta-link .arr { font-size: 14px; line-height: 1; }
+
+.cta-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-roman);
+  font-size: 11px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--immersion-tx);
+  border-bottom: 1px solid var(--immersion-sub);
+  padding-bottom: 4px;
+  transition: gap 0.35s ease, border-color 0.2s;
+  width: fit-content;
+  min-height: 44px;
+  align-items: flex-end;
+  padding-top: 4px;
+}
+.cta-outline:hover { gap: 26px; border-color: var(--immersion-tx); }
+.cta-outline .arr { font-size: 14px; line-height: 1; }
+
+.view-more {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  transition: color 0.2s, gap 0.35s;
+  min-height: 44px;
+  padding-bottom: 4px;
+  padding-top: 4px;
+}
+.view-more:hover { color: var(--ink); gap: 20px; }
+.view-more .arr { font-size: 12px; }
+
+/* ============================================================
+   SCROLL ANIMATION — 「静かに立ち上がる」
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* stagger用 */
+.reveal-d1 { transition-delay: 0.10s; }
+.reveal-d2 { transition-delay: 0.20s; }
+.reveal-d3 { transition-delay: 0.30s; }
+.reveal-d4 { transition-delay: 0.40s; }
+.reveal-d5 { transition-delay: 0.50s; }
+.reveal-d6 { transition-delay: 0.60s; }
+
+/* 没入帯の「空気が変わる」フェード（長め） */
+.reveal-slow {
+  opacity: 0;
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(24px);
+}
+.reveal-slow.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-slow {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   IMAGE PLACEHOLDER
+   ============================================================ */
+.img-box {
+  position: relative;
+  background: var(--bg-off);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+.img-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 11px,
+    var(--rule) 11px,
+    var(--rule) 12px
+  );
+  opacity: 0.35;
+}
+.img-box .img-tag {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  background: var(--bg);
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 200;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+/* ロゴ */
+.logo-wrap {
+  flex-shrink: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  max-width: 160px;
+  overflow: hidden;
+}
+.logo-wrap img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Nav */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+nav a {
+  font-family: var(--font-roman);
+  font-size: 11px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+nav a:hover { color: var(--ink); }
+nav a.active { color: var(--ink); border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+
+@media (max-width: 768px) {
+  .header-inner { padding: 0 24px; }
+  nav { display: none; }
+  :root { --section-py: 80px; --section-py-sm: 52px; --pad-x: 24px; }
+}
+
+/* ============================================================
+   SIDE NAV (PC only) — j-cat流 縦ナビ
+   ============================================================ */
+.side-nav {
+  position: fixed;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+}
+.side-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  opacity: 0.5;
+  transition: opacity 0.25s, color 0.25s;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+.side-nav a:hover,
+.side-nav a.active {
+  opacity: 1;
+  color: var(--ink);
+}
+.side-nav a.active::before {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 20px;
+  background: var(--gold);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 1180px) {
+  .side-nav { display: none; }
+}
+
+/* ============================================================
+   HERO — j-cat「小さな映像カード → スクロールで拡大」
+   ============================================================ */
+
+/* §1: ヒーロー全体ラッパ
+   高さ = ビューポートの約2倍(スクロール量を確保して拡大を体験させる)  */
+.hero {
+  padding-top: 64px; /* header offset */
+  position: relative;
+  background: var(--bg);
+}
+
+/* スクロール体験エリア（スクロール量を稼ぐための高さ） */
+.hero-scroll-area {
+  height: 220vh;
+  position: relative;
+}
+
+/* 粘着するヒーローコンテンツ（スクロール中固定） */
+.hero-sticky {
+  position: sticky;
+  top: 64px; /* header分 */
+  height: calc(100vh - 64px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 白背景 + 縦書きメッセージ + 映像カードの3層レイアウト */
+.hero-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 縦書きメッセージ（カードの左右を挟む） */
+.hero-vert-left {
+  position: absolute;
+  left: clamp(32px, 6vw, 96px);
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(18px, 2.2vw, 28px);
+  line-height: 1.6;
+  letter-spacing: 0.15em;
+  color: var(--ink);
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  animation: heroTextIn 0.9s cubic-bezier(0.22,1,0.36,1) 0.4s forwards;
+}
+
+.hero-vert-right {
+  position: absolute;
+  right: clamp(32px, 6vw, 96px);
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(14px, 1.4vw, 18px);
+  line-height: 1.85;
+  letter-spacing: 0.12em;
+  color: var(--ink-sub);
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  animation: heroTextIn 0.9s cubic-bezier(0.22,1,0.36,1) 0.6s forwards;
+}
+
+@keyframes heroTextIn {
+  from { opacity: 0; transform: translateY(calc(-50% + 16px)); }
+  to   { opacity: 1; transform: translateY(-50%); }
+}
+
+/* Scroll インジケーター（右端縦書き） */
+.hero-scroll-ind {
+  position: absolute;
+  bottom: 40px;
+  right: clamp(24px, 4vw, 56px);
+  writing-mode: vertical-rl;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  opacity: 0.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 5;
+  pointer-events: none;
+}
+.hero-scroll-ind::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: var(--ink-sub);
+  opacity: 0.4;
+  animation: scrollPulse 2s cubic-bezier(0.22,1,0.36,1) infinite;
+}
+@keyframes scrollPulse {
+  0%   { transform: scaleY(0); transform-origin: top; opacity: 0.6; }
+  50%  { transform: scaleY(1); transform-origin: top; opacity: 0.3; }
+  100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+}
+
+/* ロケーション（左下） */
+.hero-location {
+  position: absolute;
+  bottom: 40px;
+  left: clamp(24px, var(--pad-x), 56px);
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  opacity: 0.4;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ============================================================
+   映像カード — 中心に浮かぶ → スクロールで拡大
+   ============================================================ */
+.hero-card-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  will-change: width, height;
+
+  /* 初期状態: 実測 29.3vw × 27.7vh */
+  width: 29vw;
+  height: 28vh;
+
+  overflow: hidden;
+
+  /* スクロール連動拡大: CSS Scroll-driven Animations */
+  animation: heroCardExpand linear both;
+  animation-timeline: scroll(root);
+  /* スクロール 0〜60% の間で拡大（ヒーロー220vhの前半を使う） */
+  animation-range: 0% 55%;
+
+  /* フォールバック時はJS側でクラスを付ける */
+  transition: width 0.28s cubic-bezier(0.4,0,0.2,1),
+              height 0.28s cubic-bezier(0.4,0,0.2,1),
+              border-radius 0.28s cubic-bezier(0.4,0,0.2,1);
+}
+
+@keyframes heroCardExpand {
+  from {
+    width: 29vw;
+    height: 28vh;
+    border-radius: 2px;
+  }
+  to {
+    width: 100vw;
+    height: calc(100vh - 64px);
+    border-radius: 0px;
+  }
+}
+
+/* フルスクリーン到達後のテキストオーバーレイ */
+.hero-card-wrap.is-fullscreen {
+  width: 100vw;
+  height: calc(100vh - 64px);
+  border-radius: 0;
+}
+
+/* カード内の写真プレースホルダ */
+.hero-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
       135deg,
-      transparent 0,
-      transparent 11px,
-      var(--surface-2) 11px,
-      var(--surface-2) 12px
+      #d8d8d6 0,
+      #d8d8d6 18px,
+      #e2e2e0 18px,
+      #e2e2e0 19px
     );
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .hero-media .image-slot { aspect-ratio: 4 / 5; }
-  .slot-tag {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 12px 16px;
-    text-align: center;
-    max-width: 80%;
-  }
-  .slot-tag code {
-    display: block;
-    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-  }
-  .slot-tag span {
-    display: block;
-    font-family: var(--font-sans-ja);
-    font-size: 10px;
-    color: var(--text-muted);
-    margin-top: 6px;
-  }
+}
+.hero-card-inner::after {
+  content: 'hero · image';
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: rgba(100,100,98,0.5);
+}
 
-  /* ── Foundation ──────────────────────────────────────── */
-  .foundation { padding-block: var(--space-xl); border-top: 1px solid var(--border); }
-  .foundation-inner {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-lg) var(--space-md);
-    position: relative;
-  }
-  .foundation-h2 {
-    font-family: var(--font-serif-ja);
-    font-weight: 600;
-    font-size: clamp(24px, 6vw, 36px);
-    line-height: 1.3;
-    color: var(--text);
-    margin-top: var(--space-sm);
-  }
-  .foundation-body {
-    font-size: 14px;
-    line-height: 1.95;
-    color: var(--text-muted);
-    max-width: 54ch;
-    margin-top: var(--space-md);
-  }
-  .foundation-points {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-    margin-top: var(--space-lg);
-    list-style: none;
-  }
-  .point {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 13px;
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 9px 14px;
-    background-color: var(--bg);
-  }
-  .point::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background-color: var(--accent);
-    flex: none;
-  }
+/* フルスクリーン時に映像上に乗るオーバーレイテキスト */
+.hero-overlay-text {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(32px, 5vw, 72px);
+  pointer-events: none;
+  /* 初期: 非表示。JSでフルスクリーン到達後に表示 */
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1);
+  background: linear-gradient(
+    to top,
+    rgba(10,10,10,0.55) 0%,
+    rgba(10,10,10,0.25) 40%,
+    transparent 100%
+  );
+}
+.hero-overlay-text.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
 
-  /* ── Pillars ─────────────────────────────────────────── */
-  .pillars { padding-bottom: var(--space-xl); }
-  .pillars-head {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-lg);
+.hero-ov-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(18px, 3vw, 38px);
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  color: #ffffff;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.45);
+  margin-bottom: 20px;
+}
+.hero-ov-sub {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 2;
+  color: rgba(255,255,255,0.78);
+  max-width: 36ch;
+  margin-bottom: 28px;
+}
+.hero-ov-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-roman);
+  font-size: 11px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255,255,255,0.55);
+  padding-bottom: 4px;
+  transition: gap 0.3s;
+  pointer-events: auto;
+}
+.hero-ov-cta:hover { gap: 24px; }
+.hero-ov-cta .arr { font-size: 14px; }
+
+/* reduced-motion: カードは静止・テキスト即表示 */
+@media (prefers-reduced-motion: reduce) {
+  .hero-card-wrap {
+    animation: none;
+    width: 60vw;
+    height: 52vh;
+    border-radius: 2px;
   }
-  .pillars-h2 {
-    font-family: var(--font-serif-ja);
-    font-weight: 500;
-    font-size: clamp(20px, 5vw, 28px);
-    line-height: 1.4;
-    color: var(--text);
+  .hero-vert-left,
+  .hero-vert-right {
+    animation: none;
+    opacity: 1;
   }
-  .pillar-grid {
-    display: grid;
+  .hero-scroll-ind { display: none; }
+}
+
+/* モバイル調整 */
+@media (max-width: 768px) {
+  .hero-vert-left {
+    font-size: clamp(16px, 4.5vw, 22px);
+    left: 20px;
+  }
+  .hero-vert-right {
+    display: none;
+  }
+  .hero-card-wrap {
+    width: 60vw;
+    height: 32vh;
+  }
+  @keyframes heroCardExpand {
+    from {
+      width: 60vw;
+      height: 32vh;
+      border-radius: 2px;
+    }
+    to {
+      width: 100vw;
+      height: calc(100vh - 64px);
+      border-radius: 0px;
+    }
+  }
+}
+
+/* ============================================================
+   § 01 MEMORY STICK SHOWCASE
+   ============================================================ */
+.section-memory {
+  padding: var(--section-py) 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.memory-left {
+  padding: 0 64px 0 var(--pad-x);
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.memory-right {
+  padding: 0 var(--pad-x) 0 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.memory-h2 {
+  font-size: clamp(24px, 2.8vw, 38px);
+  margin: 32px 0 24px;
+}
+
+.memory-body {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--ink-sub);
+  max-width: 360px;
+  margin-bottom: 40px;
+}
+
+.memory-img {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1 / 1;
+}
+
+@media (max-width: 768px) {
+  .memory-grid { grid-template-columns: 1fr; }
+  .memory-left {
+    padding: 0 24px 56px;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .memory-right { padding: 52px 24px 0; justify-content: flex-start; }
+  .memory-img { max-width: 200px; }
+}
+
+/* ============================================================
+   § 02 PHILOSOPHY (FOUNDATION)
+   ============================================================ */
+.section-philosophy {
+  padding: var(--section-py) 0;
+  background: var(--bg-off);
+  border-bottom: 1px solid var(--rule);
+}
+
+.philosophy-inner {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 96px;
+  align-items: start;
+}
+
+.philosophy-sidebar {
+  position: sticky;
+  top: 88px;
+}
+
+.philosophy-sidebar .serif-heading {
+  font-size: clamp(20px, 2.2vw, 28px);
+  margin-top: 20px;
+}
+
+.philosophy-content p {
+  font-size: 13px;
+  line-height: 2.2;
+  color: var(--ink-sub);
+  margin-bottom: 28px;
+}
+.philosophy-content p:last-child { margin-bottom: 0; }
+
+.philosophy-pull {
+  border-left: 2px solid var(--gold);
+  padding-left: 22px;
+  color: var(--ink) !important;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 14px !important;
+  line-height: 2 !important;
+  margin-bottom: 32px !important;
+}
+
+@media (max-width: 768px) {
+  .philosophy-inner { grid-template-columns: 1fr; gap: 40px; }
+  .philosophy-sidebar { position: static; }
+}
+
+/* ============================================================
+   § 03 BRAND DIAGRAM — 自然派ソーセージ土台 → 3本柱
+   ============================================================ */
+.section-diagram {
+  padding: var(--section-py) 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.diagram-head {
+  margin-bottom: 80px;
+}
+
+.diagram-head-h2 {
+  font-size: clamp(20px, 2.4vw, 30px);
+  margin-top: 16px;
+  max-width: 28ch;
+}
+
+/* SVGダイアグラム全体ラッパ */
+.diagram-wrap {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* 土台ノード */
+.diagram-foundation {
+  border: 1px solid var(--ink);
+  padding: 36px 40px;
+  text-align: center;
+  position: relative;
+  margin-bottom: 0;
+}
+
+.diagram-foundation-label {
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.diagram-foundation-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(20px, 2.6vw, 30px);
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.diagram-foundation-sub {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--ink-sub);
+  max-width: 58ch;
+  margin: 0 auto;
+}
+
+/* SVGコネクター（土台→3本柱） */
+.diagram-connector {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* 3本柱ノードグリッド */
+.diagram-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 0;
+}
+
+.diagram-pillar {
+  background: var(--bg);
+  padding: 40px 32px 40px;
+  position: relative;
+  transition: background 0.2s;
+}
+.diagram-pillar:hover { background: var(--bg-off); }
+
+.diagram-pillar-num {
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  display: block;
+  margin-bottom: 20px;
+}
+
+.diagram-pillar-cat {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.diagram-pillar-cat-en {
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 20px;
+}
+
+.diagram-pillar-rule {
+  width: 24px;
+  height: 1px;
+  background: var(--rule);
+  display: block;
+  margin-bottom: 20px;
+}
+
+.diagram-pillar-title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.diagram-pillar-body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 11px;
+  line-height: 1.95;
+  color: var(--ink-sub);
+  margin-bottom: 24px;
+}
+
+.diagram-pillar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  transition: color 0.2s, gap 0.35s;
+  min-height: 44px;
+}
+.diagram-pillar-link:hover { color: var(--ink); gap: 18px; }
+.diagram-pillar-link .arr { font-size: 11px; }
+
+/* 派生マーカー（各ノード上部の縦線） */
+.diagram-pillar::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 24px;
+  background: var(--rule);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100%);
+}
+
+@media (max-width: 768px) {
+  .diagram-pillars {
     grid-template-columns: 1fr;
-    gap: var(--space-sm);
   }
-  .pillar-card {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-md);
-    text-decoration: none;
-    color: inherit;
-    transition: border-color 0.18s ease, transform 0.18s ease;
-  }
-  .pillar-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .pillar-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    padding-bottom: var(--space-sm);
-    border-bottom: 1px solid var(--border);
-  }
-  .pillar-num {
-    font-family: var(--font-serif-en);
-    font-size: 13px;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-  }
-  .pillar-cat {
-    font-family: var(--font-serif-ja);
-    font-size: 19px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .pillar-cat-en {
-    font-family: var(--font-serif-en);
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-top: 4px;
-  }
-  .pillar-title {
-    font-family: var(--font-serif-ja);
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.6;
-    color: var(--text);
-    margin-top: var(--space-md);
-  }
-  .pillar-body {
-    font-size: 13px;
-    line-height: 1.85;
-    color: var(--text-muted);
-    margin-top: var(--space-xs);
-  }
-  .pillar-meta {
-    font-family: var(--font-serif-en);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-top: var(--space-md);
-  }
-  .pillar-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: auto;
-    padding-top: var(--space-md);
-    border-top: 1px dashed var(--border);
-    font-family: var(--font-sans-ja);
-    font-size: 13px;
-    color: var(--accent);
-  }
-  .pillar-link .arrow { transition: transform 0.18s ease; }
-  .pillar-card:hover .pillar-link .arrow { transform: translateX(3px); }
+  .diagram-pillar::before { display: none; }
+  .diagram-connector { display: none; }
 
-  /* ── 2. Memory stick showcase ─────────────────────────── */
-  .memory { padding-block: var(--space-xl); border-top: 1px solid var(--border); }
-  .memory-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); max-width: 52ch; }
-  .memory-h2 {
-    font-family: var(--font-serif-ja);
-    font-weight: 600;
-    font-size: clamp(24px, 6vw, 38px);
-    line-height: 1.32;
-    color: var(--text);
-    text-wrap: balance;
-  }
-  .memory-copy { font-size: 15px; line-height: 1.95; color: var(--text-muted); margin-top: 2px; }
-  .memory-media { margin-top: var(--space-lg); }
-  .memory-media .image-slot { aspect-ratio: 16 / 9; }
-
-  /* ── 3. Foundation teaser action ──────────────────────── */
-  .foundation-actions { margin-top: var(--space-lg); }
-
-  /* ── 5. World immersion band ──────────────────────────── */
-  /* data-theme="dark" をローカル付与し両モードで暖白テキストを担保 */
-  .world-band { background-color: var(--immersion); color: var(--text); padding-block: var(--space-xl); }
-  .world-inner { max-width: 760px; }
-  .world-h2 {
-    font-family: var(--font-serif-ja);
-    font-weight: 600;
-    font-size: clamp(24px, 6vw, 38px);
-    line-height: 1.35;
-    color: var(--text);
-    margin-top: var(--space-md);
-    text-wrap: balance;
-  }
-  .world-copy { font-size: 15px; line-height: 1.95; color: var(--text-muted); max-width: 48ch; margin-top: var(--space-md); }
-  .world-stats { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-lg); }
-  .stat .num {
-    font-family: var(--font-serif-en);
-    font-size: clamp(40px, 9vw, 58px);
-    font-weight: 500;
-    line-height: 1;
-    color: var(--text);
-    letter-spacing: 0.01em;
-  }
-  .stat .num small { font-size: 0.42em; color: var(--accent); margin-left: 5px; letter-spacing: 0.06em; }
-  .stat .label { font-family: var(--font-sans-ja); font-size: 12px; color: var(--text-muted); margin-top: var(--space-xs); }
-  .world-band .text-link { margin-top: var(--space-lg); }
-
-  /* ── 6. Story teaser ──────────────────────────────────── */
-  .story-teaser { padding-block: var(--space-xl); border-top: 1px solid var(--border); }
-  .teaser-grid { display: flex; flex-direction: column; gap: var(--space-lg); }
-  .teaser-text { display: flex; flex-direction: column; align-items: flex-start; }
-  .teaser-h2 {
-    font-family: var(--font-serif-ja);
-    font-weight: 600;
-    font-size: clamp(22px, 5.5vw, 32px);
-    line-height: 1.4;
-    color: var(--text);
-    margin-top: var(--space-md);
-  }
-  .teaser-copy { font-size: 14px; line-height: 1.95; color: var(--text-muted); max-width: 48ch; margin-top: var(--space-md); }
-  .teaser-text .text-link { margin-top: var(--space-lg); }
-  .teaser-media { width: 100%; }
-  .teaser-media .image-slot { aspect-ratio: 5 / 4; }
-
-  /* ── 7. News / Press ──────────────────────────────────── */
-  .press-section { padding-block: var(--space-xl); border-top: 1px solid var(--border); }
-  .press-head { display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-lg); }
-  .press-h2 {
-    font-family: var(--font-serif-ja);
-    font-weight: 500;
-    font-size: clamp(20px, 5vw, 28px);
-    line-height: 1.4;
-    color: var(--text);
-  }
-  .press-grid { display: flex; flex-direction: column; gap: var(--space-lg); }
-  .col-eyebrow {
-    font-family: var(--font-serif-en);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
+  .diagram-foundation::after {
+    content: '';
     display: block;
-    margin-bottom: var(--space-md);
+    width: 1px;
+    height: 32px;
+    background: var(--rule);
+    margin: 24px auto 0;
   }
-  .news-list { list-style: none; }
-  .news-row { display: flex; flex-direction: column; gap: 8px; padding-block: var(--space-md); border-bottom: 1px solid var(--border); }
-  .news-row:first-child { padding-top: 0; }
-  .news-date { font-family: var(--font-serif-en); font-size: 11px; letter-spacing: 0.08em; color: var(--text-muted); }
-  .news-title-ph {
-    align-self: flex-start;
-    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-    font-size: 12px;
-    letter-spacing: 0.02em;
-    color: var(--text-muted);
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    padding: 8px 12px;
-    background-color: var(--bg);
-  }
-  .press-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); }
-  .press-logo {
-    aspect-ratio: 3 / 2;
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    background-color: var(--surface);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-  }
-  .press-note { font-size: 12px; line-height: 1.7; color: var(--text-muted); margin-top: var(--space-md); }
+}
 
-  /* ── 8. CTA band ──────────────────────────────────────── */
-  .cta-band { padding-block: var(--space-xl); border-top: 1px solid var(--border); }
-  .cta-inner {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-lg) var(--space-md);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-md);
-  }
-  .cta-h2 {
-    font-family: var(--font-serif-ja);
-    font-weight: 600;
-    font-size: clamp(22px, 5.5vw, 32px);
-    line-height: 1.4;
-    color: var(--text);
-  }
-  .cta-copy { font-size: 14px; line-height: 1.9; color: var(--text-muted); max-width: 46ch; }
-  .cta-actions { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-xs); }
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 50px;
-    padding: 0 24px;
-    font-family: var(--font-sans-ja);
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--accent);
-    background: none;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    text-decoration: none;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent-hover); }
-  .btn-secondary .arrow { transition: transform 0.18s ease; }
-  .btn-secondary:hover .arrow { transform: translateX(3px); }
+/* ============================================================
+   § 04 WORLD — 白地で大きな数字（暗くしない）
+   ============================================================ */
+.section-world {
+  padding: calc(var(--section-py) * 1.25) 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
 
-  /* ── Footer ──────────────────────────────────────────── */
-  .site-footer {
-    border-top: 1px solid var(--border);
-    background-color: var(--surface-2);
-    padding-block: var(--space-lg);
-  }
-  .footer-inner {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-  .footer-mark {
-    font-family: var(--font-serif-en);
-    font-size: 22px;
-    font-weight: 500;
-    color: var(--text);
-  }
-  .footer-note {
-    font-size: 12px;
-    color: var(--text-muted);
-    line-height: 1.7;
-    max-width: 50ch;
-  }
-  .footer-copy {
-    font-family: var(--font-serif-en);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-    margin-top: var(--space-xs);
-  }
+/* 薄い装飾ライン（背景に縦グリッド感） */
+.section-world::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 59px,
+    rgba(26,26,26,0.03) 59px,
+    rgba(26,26,26,0.03) 60px
+  );
+  pointer-events: none;
+}
 
-  /* ── Tablet / desktop ────────────────────────────────── */
-  @media (min-width: 720px) {
-    .wrap { padding-inline: var(--space-lg); }
-    .header-inner { min-height: 68px; }
-    .site-nav { border-top: none; overflow: visible; }
-    .header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-lg);
-      min-height: 72px;
-    }
-    .header-row .site-nav { flex: 1; }
-    .header-row .nav-list { justify-content: flex-end; min-width: 0; }
-    .pillar-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
-    .press-grid { flex-direction: row; gap: var(--space-xl); }
-    .press-grid .news-col { flex: 1.3; }
-    .press-grid .press-col { flex: 1; }
-    .cta-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-lg); }
-    .cta-inner .cta-text { flex: 1; }
-  }
+.world-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 96px;
+  align-items: center;
+}
 
-  @media (min-width: 920px) {
-    .hero-grid {
-      flex-direction: row;
-      align-items: center;
-      gap: var(--space-xl);
-    }
-    .hero-text { flex: 1 1 52%; }
-    .hero-media { flex: 1 1 48%; }
-    .hero-media .image-slot { aspect-ratio: 4 / 5; max-width: 460px; margin-left: auto; }
-    .foundation-inner { padding: var(--space-xl) var(--space-lg); }
-    .teaser-grid { flex-direction: row; align-items: center; gap: var(--space-xl); }
-    .teaser-grid .teaser-text { flex: 1 1 48%; }
-    .teaser-grid .teaser-media { flex: 1 1 52%; }
-    .teaser-media .image-slot { max-width: 520px; margin-left: auto; }
-    .world-stats { gap: var(--space-xl); }
-  }
+.world-eyebrow {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+.world-eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; scroll-behavior: auto; }
-  }
+.world-h2 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin-bottom: 36px;
+}
+
+.world-copy {
+  font-size: 13px;
+  line-height: 2.1;
+  color: var(--ink-sub);
+  margin-bottom: 52px;
+  max-width: 42ch;
+}
+
+.world-stats {
+  display: flex;
+  gap: 56px;
+  margin-bottom: 52px;
+  border-top: 1px solid var(--rule);
+  padding-top: 44px;
+}
+
+.stat-num {
+  font-family: var(--font-roman);
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.stat-num small {
+  font-size: 0.38em;
+  color: var(--gold);
+  margin-left: 4px;
+  letter-spacing: 0.05em;
+}
+.stat-label {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 11px;
+  color: var(--ink-sub);
+  margin-top: 8px;
+  letter-spacing: 0.05em;
+}
+
+.world-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.world-img {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  background: var(--bg-off);
+  border: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+.world-img .img-tag {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  .world-inner { grid-template-columns: 1fr; gap: 52px; }
+  .world-right { justify-content: flex-start; }
+  .world-img { max-width: 240px; }
+  .world-stats { gap: 40px; }
+}
+
+/* ============================================================
+   § 05 PROJECT STORY — 唯一の没入帯（#141414）
+   ============================================================ */
+.section-story {
+  background: var(--immersion);
+  color: var(--immersion-tx);
+  padding: calc(var(--section-py) * 1.4) 0;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--immersion-sub);
+  border-bottom: 1px solid var(--immersion-sub);
+}
+
+/* 微細グリッド装飾 */
+.section-story::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 59px,
+    rgba(255,255,255,0.015) 59px,
+    rgba(255,255,255,0.015) 60px
+  );
+  pointer-events: none;
+}
+
+.story-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: center;
+}
+
+.story-text {
+  padding: 0 80px 0 0;
+  border-right: 1px solid var(--immersion-sub);
+}
+
+.story-eyebrow {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--immersion-muted);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+.story-eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.story-h2 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(22px, 2.8vw, 36px);
+  line-height: 1.65;
+  letter-spacing: 0.06em;
+  color: var(--immersion-tx);
+  margin-bottom: 32px;
+}
+
+.story-body {
+  font-size: 13px;
+  line-height: 2.1;
+  color: var(--immersion-muted);
+  margin-bottom: 48px;
+  max-width: 40ch;
+}
+
+.story-pull {
+  border-left: 2px solid var(--gold);
+  padding-left: 22px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--immersion-tx);
+  margin-bottom: 48px;
+}
+
+.story-media {
+  padding: 0 0 0 80px;
+}
+
+.story-img {
+  aspect-ratio: 5 / 4;
+  width: 100%;
+  background: var(--immersion-sub);
+  border: 1px solid #3A3A38;
+  position: relative;
+  overflow: hidden;
+}
+.story-img .img-tag {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: #4A4A48;
+}
+
+@media (max-width: 768px) {
+  .story-inner { grid-template-columns: 1fr; }
+  .story-text { padding: 0 0 56px; border-right: none; border-bottom: 1px solid var(--immersion-sub); }
+  .story-media { padding: 52px 0 0; }
+}
+
+/* ============================================================
+   § 06 NEWS / PRESS — 白地
+   ============================================================ */
+.section-press {
+  padding: var(--section-py) 0;
+  background: var(--bg-off);
+  border-bottom: 1px solid var(--rule);
+}
+
+.press-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+
+.press-col-label {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 32px;
+}
+
+.news-list {
+  list-style: none;
+}
+.news-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.news-row:first-child { border-top: 1px solid var(--rule); }
+.news-date {
+  font-family: var(--font-roman);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-sub);
+}
+.news-title-ph {
+  font-size: 12px;
+  color: var(--ink-sub);
+  border: 1px dashed var(--rule);
+  padding: 8px 12px;
+  display: inline-block;
+  font-family: var(--font-sans);
+}
+
+.press-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.press-logo-ph {
+  aspect-ratio: 3 / 2;
+  border: 1px dashed var(--rule);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-sub);
+}
+
+.press-note {
+  font-size: 12px;
+  color: var(--ink-sub);
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .press-inner { grid-template-columns: 1fr; gap: 52px; }
+}
+
+/* ============================================================
+   § CTA BAND — 白地
+   ============================================================ */
+.section-cta {
+  padding: var(--section-py) 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.cta-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 80px;
+  align-items: center;
+}
+
+.cta-h2 {
+  font-size: clamp(22px, 2.4vw, 34px);
+  margin: 20px 0 20px;
+}
+
+.cta-copy {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--ink-sub);
+  max-width: 40ch;
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+  .cta-inner { grid-template-columns: 1fr; gap: 44px; }
+}
+
+/* ============================================================
+   FOOTER — 白基調（j-cat準拠: フッターも白）
+   ============================================================ */
+footer {
+  background: var(--bg);
+  color: var(--ink);
+  padding: var(--section-py) 0 72px;
+  border-top: 1px solid var(--rule);
+}
+
+.footer-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 64px;
+  padding-bottom: 72px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 52px;
+}
+
+.footer-logo-wrap { height: 26px; margin-bottom: 24px; }
+.footer-logo-wrap img { height: 100%; width: auto; }
+
+.footer-tagline {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 0.07em;
+  color: var(--ink-sub);
+}
+
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 140px);
+  gap: 14px 40px;
+  list-style: none;
+}
+.footer-nav a {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  transition: color 0.2s;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.footer-nav a:hover { color: var(--ink); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-copy {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-wide);
+  color: var(--ink-sub);
+}
+.footer-addr {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-sub);
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .footer-inner { padding: 0 24px; }
+  .footer-top { flex-direction: column; gap: 48px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .footer-addr { text-align: left; }
+}
+
+/* ============================================================
+   MISC
+   ============================================================ */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
 </style>
 </head>
+
 <body>
 
-<header class="site-header">
-  <!-- Mobile: brand row + scroll nav. Desktop: single row via .header-row -->
-  <div class="wrap header-row">
-    <div class="header-inner">
-      <a href="#" class="brand" aria-label="hayari ホーム">
-        <span class="brand-mark">hayari</span>
-        <span class="brand-sub">Natural Craft Sausage</span>
-      </a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="ライト・ダーク切替">
-        <span class="toggle-dot" aria-hidden="true"></span>
-        <span id="themeLabel">Dark</span>
-      </button>
-    </div>
-    <nav class="site-nav" aria-label="メインナビゲーション">
-      <ul class="nav-list">
-        <li><a class="nav-link" href="#" aria-current="page">Home</a></li>
-        <li><a class="nav-link" href="products.html">商品<span class="nav-en">Products</span></a></li>
-        <li><a class="nav-link" href="craft.html">こだわり<span class="nav-en">Craft</span></a></li>
-        <li><a class="nav-link" href="story.html">物語<span class="nav-en">Story</span></a></li>
-        <li><a class="nav-link" href="store.html">店舗<span class="nav-en">Store</span></a></li>
-      </ul>
+<!-- サイドナビ (PC only) -->
+<nav class="side-nav" aria-label="セクションナビゲーション">
+  <li><a href="#memory" data-section="memory">Memory</a></li>
+  <li><a href="#philosophy" data-section="philosophy">Philosophy</a></li>
+  <li><a href="#products" data-section="products">Structure</a></li>
+  <li><a href="#world" data-section="world">World</a></li>
+  <li><a href="#story" data-section="story">Story</a></li>
+  <li><a href="#news" data-section="news">News</a></li>
+</nav>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo-wrap" aria-label="ハヤリソーセージ トップへ">
+      <img src="assets/logo-wordmark.png"
+           alt="ハヤリソーセージ">
+      <span style="display:none; font-family: \'EB Garamond\', Georgia, serif; font-size:14px; letter-spacing:0.05em; color:var(--ink); align-items:center;">
+        hayari sausage
+      </span>
+    </a>
+
+    <nav aria-label="メインナビゲーション">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="products.html">商品</a>
+      <a href="craft.html">こだわり</a>
+      <a href="story.html">物語</a>
+      <a href="store.html">店舗</a>
     </nav>
   </div>
 </header>
 
+<!-- ============================================================
+     HERO — 白地に浮かぶ映像カード → スクロールで拡大
+     ============================================================ -->
 <main>
+<section class="hero" aria-labelledby="hero-title" id="hero">
 
-  <!-- ── Hero ── -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <span class="eyebrow">Craft Sausage · 山梨県上野原市</span>
-        <h1 class="hero-h1">世界に類を見ない<br>ソーセージを。</h1>
-        <p class="hero-lead">一本の筒に土地の風景と世界の知恵を詰め込む、おいしいメモリースティック。引き算でつくる、ごまかさないソーセージ。</p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="products.html">商品を見る</a>
-          <a class="text-link" href="craft.html">私たちの想い<span class="arrow" aria-hidden="true">→</span></a>
+  <div class="hero-scroll-area">
+    <div class="hero-sticky">
+      <div class="hero-stage">
+
+        <!-- 縦書き大見出し（カード左） -->
+        <p class="hero-vert-left" id="hero-title" aria-label="世界に類を見ないソーセージを。">
+          世界に類を見ない<br>ソーセージを。
+        </p>
+
+        <!-- 縦書きサブ（カード右） -->
+        <p class="hero-vert-right" aria-hidden="true">
+          Craft Sausage<br>山梨県上野原市
+        </p>
+
+        <!-- 映像カード（スクロール連動拡大） -->
+        <div class="hero-card-wrap" id="heroCard" role="img" aria-label="ハヤリソーセージのメイン映像">
+          <div class="hero-card-inner" aria-hidden="true"></div>
+
+          <!-- フルスクリーン到達後に表示するオーバーレイテキスト -->
+          <div class="hero-overlay-text" id="heroOverlayText" aria-hidden="true">
+            <div>
+              <p class="hero-ov-title">
+                ソーセージは、<br>筒型のお料理。
+              </p>
+              <p class="hero-ov-sub">
+                結着剤（リン酸塩）などを用いず、お肉のタンパク質の力を科学的に引き出す、自然派ソーセージ。世界の伝統を、日本の素材で仕上げる。
+              </p>
+              <a href="#memory" class="hero-ov-cta" aria-label="こだわりへ">
+                私たちの想い &nbsp;<span class="arr" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- スクロールインジケーター -->
+        <p class="hero-scroll-ind" aria-hidden="true">Scroll</p>
+
+        <!-- ロケーション -->
+        <p class="hero-location" aria-hidden="true">Uenohara, Yamanashi</p>
+
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================
+     § 01 — MEMORY STICK
+     ============================================================ -->
+<section class="section-memory" id="memory" aria-labelledby="memory-h2">
+  <div class="memory-grid">
+
+    <div class="memory-left">
+      <p class="section-num reveal">01 &nbsp;—&nbsp; Memory Stick</p>
+      <h2 class="serif-heading memory-h2 reveal reveal-d1" id="memory-h2">
+        一本から、<br>物語が蘇る。
+      </h2>
+      <p class="memory-body reveal reveal-d2">
+        一本の筒から、土地の風景や世界の知恵の物語が鮮やかに蘇る。口にした瞬間、その記憶が静かによみがえります。土地の気候、職人の手、世界中から集めた素材の知識——それらすべてが、小さな一本に宿る。
+      </p>
+      <a href="#story" class="view-more reveal reveal-d3" aria-label="物語を読む">
+        物語を読む <span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="memory-right">
+      <div class="img-box memory-img reveal reveal-d1" role="img" aria-label="ソーセージの写真">
+        <span class="img-tag">memory-stick · image</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     § 02 — PHILOSOPHY / FOUNDATION
+     ============================================================ -->
+<section class="section-philosophy" id="philosophy" aria-labelledby="philosophy-h2">
+  <div class="container">
+    <div class="philosophy-inner">
+
+      <div class="philosophy-sidebar reveal">
+        <p class="section-num">02 &nbsp;—&nbsp; Philosophy</p>
+        <h2 class="serif-heading" id="philosophy-h2"
+            style="font-size: clamp(20px,2.2vw,28px); margin-top: 20px;">
+          自然派<br>ソーセージ
+        </h2>
+        <div style="margin-top: 40px;">
+          <a href="#philosophy" class="view-more" aria-label="こだわりを見る">
+            こだわりを見る <span class="arr" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
-      <div class="hero-media">
-        <figure class="image-slot" aria-label="ヒーロー写真プレースホルダ">
-          <div class="slot-tag">
-            <code>[ hero-image ]</code>
-            <span>主役の製品写真 — 実写真は後から</span>
-          </div>
-        </figure>
-      </div>
-    </div>
-  </section>
 
-  <!-- ── 2. メモリースティック・ショーケース ── -->
-  <section class="memory">
-    <div class="wrap">
-      <div class="memory-head">
-        <span class="eyebrow">Memory Stick · 断面</span>
-        <h2 class="memory-h2">一本から、物語が蘇る。</h2>
-        <p class="memory-copy">一本の筒から、土地の風景や世界の知恵の物語が鮮やかに蘇る。口にした瞬間、その記憶が静かによみがえります。</p>
+      <div class="philosophy-content reveal reveal-d1">
+        <p class="philosophy-pull">
+          結着剤（リン酸塩）などを用いず、お肉のタンパク質の力を科学的に引き出すことで、素材の輪郭がぼやけない、嘘のない完璧なぷりっとした食感を生み出します。
+        </p>
+        <p>
+          足し算ではなく引き算で、いまできる限界まで余計なものを削ぎ落とす。できることもできないことも、私たちの"現在地"を包み隠さず開示します。理想を並べるだけでなく、不完全さも含めて誠実に向き合う工程そのものが、私たちの誇りです。
+        </p>
+        <p>
+          一気に世の中の仕組みをすべて変えることはできません。100%の脱プラがすぐには叶わないジレンマを抱えながらも、植物由来の包材を取り入れるなど、いまできる限界の引き算に挑み、私たちの"現在地"を包み隠さずオープンにしながら、ものづくりを続けていきます。
+        </p>
       </div>
-      <div class="memory-media">
-        <figure class="image-slot" aria-label="メモリースティック断面プレースホルダ">
-          <div class="slot-tag">
-            <code>[ memory-stick-image ]</code>
-            <span>断面の象徴ビジュアル — 実写真は後から</span>
-          </div>
-        </figure>
-      </div>
-    </div>
-  </section>
 
-  <!-- ── 3. 自然派/引き算 teaser → こだわり ── -->
-  <section class="foundation">
-    <div class="wrap">
-      <div class="foundation-inner">
-        <span class="eyebrow">Foundation · 絶対の土台</span>
-        <h2 class="foundation-h2">自然派ソーセージ</h2>
-        <p class="foundation-body">結着剤（リン酸塩）などを用いず、お肉のタンパク質の力を科学的に引き出すことで、素材の輪郭がぼやけない、嘘のないぷりっとした食感を生み出します。足し算ではなく引き算で、いまできる限界まで余計なものを削ぎ落とす。できることもできないことも、私たちの“現在地”を包み隠さず開示します。</p>
-        <ul class="foundation-points">
-          <li class="point">引き算製法 — 結着剤不使用</li>
-          <li class="point">誠実な現在地開示</li>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     § 03 — BRAND STRUCTURE DIAGRAM
+     自然派ソーセージ = 土台 → 現代 / 世界 / オルタナティブ の3本柱
+     ============================================================ -->
+<section class="section-diagram" id="products" aria-labelledby="diagram-h2">
+  <div class="container">
+
+    <div class="diagram-head reveal">
+      <p class="section-num">03 &nbsp;—&nbsp; Brand Structure</p>
+      <h2 class="serif-heading diagram-head-h2" id="diagram-h2" style="margin-top: 16px;">
+        自然派を土台にした、<br>三つの広がり。
+      </h2>
+    </div>
+
+    <div class="diagram-wrap">
+
+      <!-- 土台ノード -->
+      <div class="diagram-foundation reveal reveal-d1" aria-label="自然派ソーセージ — すべてを貫く土台">
+        <span class="diagram-foundation-label">Foundation · すべてを貫く土台</span>
+        <span class="diagram-foundation-title">自然派ソーセージ</span>
+        <p class="diagram-foundation-sub">
+          引き算が生む、嘘のない美味しさ。結着剤などを用いず、素材の輪郭がぼやけない一切の妥協なき製法。できることもできないことも、ありのままを開示する——それがすべての土台です。
+        </p>
+      </div>
+
+      <!-- SVGコネクター: 土台から3本に分岐する線 -->
+      <svg class="diagram-connector" viewBox="0 0 900 80" height="80" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+        <defs>
+          <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#E6E6E3"/>
+          </marker>
+        </defs>
+        <line x1="450" y1="0" x2="450" y2="40" stroke="#E6E6E3" stroke-width="1"/>
+        <line x1="150" y1="40" x2="750" y2="40" stroke="#E6E6E3" stroke-width="1"/>
+        <line x1="150" y1="40" x2="150" y2="80" stroke="#E6E6E3" stroke-width="1" marker-end="url(#arrowhead)"/>
+        <line x1="450" y1="40" x2="450" y2="80" stroke="#E6E6E3" stroke-width="1" marker-end="url(#arrowhead)"/>
+        <line x1="750" y1="40" x2="750" y2="80" stroke="#E6E6E3" stroke-width="1" marker-end="url(#arrowhead)"/>
+      </svg>
+
+      <!-- 3本柱ノード -->
+      <div class="diagram-pillars" role="list">
+
+        <article class="diagram-pillar reveal reveal-d2" role="listitem">
+          <span class="diagram-pillar-num">01</span>
+          <span class="diagram-pillar-cat">現代</span>
+          <span class="diagram-pillar-cat-en">Modern</span>
+          <span class="diagram-pillar-rule" aria-hidden="true"></span>
+          <p class="diagram-pillar-title">土地の物語と命を詰め、次の世代へバトンを渡す。</p>
+          <p class="diagram-pillar-body">
+            市場に出回らない地域の食材や規格外品をただ使うだけではありません。その土地の気候、大地の恵み、歴史——目に見えないけれど確実にその土地に宿る美しさを、生産者様の想いとともに一本に封じ込めます。豊かな食文化と自然環境を、そのまま次の世代へ手渡していくための「未来へのバトン」です。
+          </p>
+          <a href="#products" class="diagram-pillar-link" aria-label="現代ソーセージを見る">
+            商品を見る <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="diagram-pillar reveal reveal-d3" role="listitem">
+          <span class="diagram-pillar-num">02</span>
+          <span class="diagram-pillar-cat">世界</span>
+          <span class="diagram-pillar-cat-en">World</span>
+          <span class="diagram-pillar-rule" aria-hidden="true"></span>
+          <p class="diagram-pillar-title">旅するような「驚き」と、純粋な「食べる楽しさ」。</p>
+          <p class="diagram-pillar-body">
+            世界34カ国・300種類以上の伝統レシピは、人類がそれぞれの風土や歴史から生み出した暮らしの知恵です。異なる文化を食卓で知り、その背景を理解することは、他者へのリスペクトに自然と繋がっていきます。その土地ならではの際立つ個性と本物の味わいを丸ごと大切にし、現代に再現します。
+          </p>
+          <a href="#products" class="diagram-pillar-link" aria-label="世界のソーセージを見る">
+            商品を見る <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="diagram-pillar reveal reveal-d4" role="listitem">
+          <span class="diagram-pillar-num">03</span>
+          <span class="diagram-pillar-cat">オルタナティブ</span>
+          <span class="diagram-pillar-cat-en">Alternative</span>
+          <span class="diagram-pillar-rule" aria-hidden="true"></span>
+          <p class="diagram-pillar-title">枠にとらわれない自由なアイデアと驚きの素材で。</p>
+          <p class="diagram-pillar-body">
+            「ソーセージ＝お肉」という決まりごとを軽やかに飛び越えます。鱒などの魚介類や、チョコレートソーセージといったスイーツの領域まで、枠にとらわれない自由な発想と厳選した素材を掛け合わせ、これまでにない新しい食の歓びを創り出します。
+          </p>
+          <a href="#products" class="diagram-pillar-link" aria-label="オルタナティブソーセージを見る">
+            商品を見る <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+      </div>
+
+      <!-- 図解下部のCTA -->
+      <div style="margin-top: 56px; text-align: right;" class="reveal reveal-d4">
+        <a href="#products" class="view-more" aria-label="全商品を見る">
+          全商品を見る <span class="arr" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     § 04 — WORLD (白地)
+     ============================================================ -->
+<section class="section-world" id="world" aria-labelledby="world-h2">
+  <div class="container">
+    <div class="world-inner">
+
+      <div>
+        <p class="world-eyebrow reveal-slow">World · 34 Countries</p>
+        <h2 class="world-h2 reveal-slow reveal-d1" id="world-h2">
+          ひとつの筒に、<br>ひとつの国を。
+        </h2>
+        <p class="world-copy reveal-slow reveal-d2">
+          世界34カ国・300種類以上の伝統レシピは、人類がそれぞれの風土や歴史から生み出した暮らしの知恵です。異なる文化を食卓で知り、その背景を理解することは、他者へのリスペクトに自然と繋がっていきます。一本のソーセージを媒介にしたそんな知的な交感こそが、互いを認め合うための静かな土台になると考えています。
+        </p>
+        <div class="world-stats reveal-slow reveal-d3">
+          <div class="stat">
+            <div class="stat-num">34<small>カ国</small></div>
+            <div class="stat-label">世界の食文化をリスペクト</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">300<small>種類+</small></div>
+            <div class="stat-label">伝統レシピを現代に再現</div>
+          </div>
+        </div>
+        <div class="reveal-slow reveal-d4">
+          <a href="#products" class="cta-link" aria-label="世界のラインを見る">
+            世界のラインを見る <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="world-right">
+        <div class="world-img reveal-slow reveal-d2" role="img" aria-label="世界のソーセージを伝える写真">
+          <span class="img-tag">world · image</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     § 05 — PROJECT STORY（唯一の没入帯 #141414）
+     ============================================================ -->
+<section class="section-story" id="story" aria-labelledby="story-h2">
+  <div class="container">
+    <div class="story-inner">
+
+      <div class="story-text">
+        <p class="story-eyebrow reveal-slow">05 &nbsp;—&nbsp; Story</p>
+        <h2 class="serif-heading story-h2 reveal-slow reveal-d1" id="story-h2">
+          おいしいメモリースティック、<br>その背景。
+        </h2>
+        <p class="story-pull reveal-slow reveal-d2">
+          「身体にすっと馴染む、おいしいメモリースティック。私たちは今日、未来に選ばれる食のあり方を形にする。」
+        </p>
+        <p class="story-body reveal-slow reveal-d3">
+          ソーセージの始まりは、はるか昔、自然の恵みを一滴も無駄にせず、冬を越すために長く保存しようとした「命を大切に使い切る知恵」でした。ハヤリソーセージは、世界中で愛されてきたそんな伝統的な知恵を受け継ぎ、地域の眠っている食材や、形が揃わないだけで捨てられてしまうおいしい命を、その土地の風景や物語ごとギュッと腸に詰め込み、とびきりの一皿へと生まれ変わらせます。
+        </p>
+        <a href="story.html" class="cta-outline reveal-slow reveal-d4" aria-label="物語を読む">
+          物語を読む <span class="arr" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="story-media">
+        <div class="story-img reveal-slow reveal-d2" role="img" aria-label="物語を伝える写真">
+          <span class="img-tag">story · image</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     § 06 — NEWS / PRESS
+     ============================================================ -->
+<section class="section-press" id="news" aria-labelledby="press-h2">
+  <div class="container">
+
+    <div style="margin-bottom: 64px;" class="reveal">
+      <p class="section-num">06 &nbsp;—&nbsp; News &amp; Press</p>
+      <h2 class="serif-heading" id="press-h2"
+          style="font-size: clamp(20px,2.2vw,28px); margin-top: 16px;">
+        お知らせと、掲載実績。
+      </h2>
+    </div>
+
+    <div class="press-inner">
+
+      <div class="reveal reveal-d1">
+        <span class="press-col-label">News · お知らせ</span>
+        <ul class="news-list">
+          <li class="news-row">
+            <span class="news-date">20XX.XX.XX</span>
+            <span class="news-title-ph">[ news ] お知らせのタイトルが入ります</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">20XX.XX.XX</span>
+            <span class="news-title-ph">[ news ] お知らせのタイトルが入ります</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">20XX.XX.XX</span>
+            <span class="news-title-ph">[ news ] お知らせのタイトルが入ります</span>
+          </li>
         </ul>
-        <div class="foundation-actions">
-          <a class="text-link" href="craft.html">こだわりを見る<span class="arrow" aria-hidden="true">→</span></a>
+        <p class="press-note">具体的な内容は確定後に差し込みます。</p>
+      </div>
+
+      <div class="reveal reveal-d3">
+        <span class="press-col-label">Press · 掲載実績</span>
+        <div class="press-strip">
+          <div class="press-logo-ph">[ press ]</div>
+          <div class="press-logo-ph">[ press ]</div>
+          <div class="press-logo-ph">[ press ]</div>
+          <div class="press-logo-ph">[ press ]</div>
         </div>
+        <p class="press-note">掲載メディアのロゴを差し込みます。</p>
       </div>
+
     </div>
-  </section>
 
-  <!-- ── 4. 3本柱 → 各カードから商品 ── -->
-  <section class="pillars">
-    <div class="wrap">
-      <div class="pillars-head">
-        <span class="eyebrow">Three Pillars</span>
-        <h2 class="pillars-h2">自然派を土台にした、三つの広がり。</h2>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA BAND
+     ============================================================ -->
+<section class="section-cta" aria-labelledby="cta-h2">
+  <div class="container">
+    <div class="cta-inner">
+
+      <div>
+        <p class="section-num reveal">まずは、一本から。</p>
+        <h2 class="serif-heading reveal reveal-d1" id="cta-h2"
+            style="font-size: clamp(22px,2.4vw,34px); margin: 20px 0 20px;">
+          気になる一本を、<br>見つけてください。
+        </h2>
+        <p class="cta-copy reveal reveal-d2">
+          商品ページでラインナップをご覧いただけます。お近くで手に取りたい方は、店舗情報をご確認ください。
+        </p>
       </div>
-      <div class="pillar-grid">
 
-        <a class="pillar-card" href="products.html">
-          <div class="pillar-top">
-            <span class="pillar-num">01</span>
-            <div style="text-align:right;">
-              <div class="pillar-cat">現代</div>
-              <div class="pillar-cat-en">Modern</div>
-            </div>
-          </div>
-          <h3 class="pillar-title">土地の物語を、次世代へのバトンに。</h3>
-          <p class="pillar-body">その土地の風景や暮らしを一本に写し取り、つくり手の技と想いを次の世代へと手渡していきます。</p>
-          <div class="pillar-meta">Local Story × Next Generation</div>
-          <span class="pillar-link">商品を見る<span class="arrow" aria-hidden="true">→</span></span>
+      <div class="cta-actions reveal reveal-d2">
+        <a href="products.html" class="cta-link" aria-label="商品を見る">
+          商品を見る <span class="arr" aria-hidden="true">→</span>
         </a>
-
-        <a class="pillar-card" href="products.html">
-          <div class="pillar-top">
-            <span class="pillar-num">02</span>
-            <div style="text-align:right;">
-              <div class="pillar-cat">世界</div>
-              <div class="pillar-cat-en">World</div>
-            </div>
-          </div>
-          <h3 class="pillar-title">34カ国・300種類以上の知恵を、食卓へ。</h3>
-          <p class="pillar-body">世界各地に受け継がれる伝統レシピをリスペクトし、現代に再現します。食べることそのものを楽しむ入り口です。</p>
-          <div class="pillar-meta">34 Countries × 300 Recipes</div>
-          <span class="pillar-link">商品を見る<span class="arrow" aria-hidden="true">→</span></span>
+        <a href="store.html" class="view-more" aria-label="店舗を見る">
+          店舗を見る <span class="arr" aria-hidden="true">→</span>
         </a>
-
-        <a class="pillar-card" href="products.html">
-          <div class="pillar-top">
-            <span class="pillar-num">03</span>
-            <div style="text-align:right;">
-              <div class="pillar-cat">オルタナティブ</div>
-              <div class="pillar-cat-en">Alternative</div>
-            </div>
-          </div>
-          <h3 class="pillar-title">枠を超えた創作で、新しい驚きを。</h3>
-          <p class="pillar-body">魚介やチョコレートなど、ソーセージの枠にとらわれない自由な発想で、これまでにない一本をかたちにします。</p>
-          <div class="pillar-meta">Seafood · Sweets × New Surprise</div>
-          <span class="pillar-link">商品を見る<span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-
       </div>
+
     </div>
-  </section>
-
-  <!-- ── 5. 世界34カ国の帯（深い燻し没入バンド） ── -->
-  <section class="world-band" data-theme="dark">
-    <div class="wrap world-inner">
-      <span class="eyebrow">World · 34 Countries</span>
-      <h2 class="world-h2">34カ国・300種類以上の知恵を、食卓へ。</h2>
-      <p class="world-copy">世界34カ国・300種類以上の伝統レシピは、人類がそれぞれの風土や歴史から生み出した暮らしの知恵です。異なる文化を食卓で知り、その背景を理解することは、他者へのリスペクトに自然と繋がっていきます。</p>
-      <div class="world-stats">
-        <div class="stat">
-          <div class="num">34<small>カ国</small></div>
-          <div class="label">世界の食文化をリスペクト</div>
-        </div>
-        <div class="stat">
-          <div class="num">300<small>種類+</small></div>
-          <div class="label">伝統レシピを現代に再現</div>
-        </div>
-      </div>
-      <a class="text-link" href="products.html">世界のラインを見る<span class="arrow" aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <!-- ── 6. 物語 teaser → 物語 ── -->
-  <section class="story-teaser">
-    <div class="wrap teaser-grid">
-      <div class="teaser-text">
-        <span class="eyebrow">Story · 物語</span>
-        <h2 class="teaser-h2">おいしいメモリースティック、その背景。</h2>
-        <p class="teaser-copy">ソーセージは、命を無駄にせず冬を越すための保存食として生まれました。その知恵を受け継ぎ、一本に物語を詰めています。</p>
-        <a class="text-link" href="story.html">物語を読む<span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <div class="teaser-media">
-        <figure class="image-slot" aria-label="物語写真プレースホルダ">
-          <div class="slot-tag">
-            <code>[ story-image ]</code>
-            <span>物語カット — 実写真は後から</span>
-          </div>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── 7. お知らせ / 実績（器のみ） ── -->
-  <section class="press-section">
-    <div class="wrap">
-      <div class="press-head">
-        <span class="eyebrow">News &amp; Press</span>
-        <h2 class="press-h2">お知らせと、掲載実績。</h2>
-      </div>
-      <div class="press-grid">
-
-        <div class="news-col">
-          <span class="col-eyebrow">News · お知らせ</span>
-          <ul class="news-list">
-            <li class="news-row">
-              <span class="news-date">20XX.XX.XX</span>
-              <span class="news-title-ph">[ news ] お知らせのタイトルが入ります</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">20XX.XX.XX</span>
-              <span class="news-title-ph">[ news ] お知らせのタイトルが入ります</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">20XX.XX.XX</span>
-              <span class="news-title-ph">[ news ] お知らせのタイトルが入ります</span>
-            </li>
-          </ul>
-          <p class="press-note">具体的な内容は確定後に差し込みます。</p>
-        </div>
-
-        <div class="press-col">
-          <span class="col-eyebrow">Press · 掲載</span>
-          <div class="press-strip">
-            <div class="press-logo">[ press ]</div>
-            <div class="press-logo">[ press ]</div>
-            <div class="press-logo">[ press ]</div>
-            <div class="press-logo">[ press ]</div>
-          </div>
-          <p class="press-note">掲載メディアのロゴを差し込みます。</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── 8. CTA帯 ── -->
-  <section class="cta-band">
-    <div class="wrap">
-      <div class="cta-inner">
-        <div class="cta-text">
-          <h2 class="cta-h2">まずは、一本から。</h2>
-          <p class="cta-copy">気になる一本を見つけたら、商品ページへ。お近くで手に取りたい方は、店舗情報をご覧ください。</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn-primary" href="products.html">商品を見る</a>
-          <a class="btn-secondary" href="store.html">店舗を見る<span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <span class="footer-mark">hayari</span>
-    <p class="footer-note">世界の食卓を、職人の手で。引き算でつくる自然派ソーセージ。山梨県上野原市より。</p>
-    <span class="footer-copy">© 2026 hayari — Natural Craft Sausage</span>
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer id="store" role="contentinfo">
+  <div class="footer-inner">
+
+    <div class="footer-top reveal-slow">
+      <div>
+        <div class="footer-logo-wrap">
+          <img src="assets/logo-wordmark.png"
+               alt="ハヤリソーセージ">
+          <span style="display:none; font-family: \'EB Garamond\', Georgia, serif; font-size:14px; letter-spacing:0.05em; color:var(--ink); align-items:center;">
+        hayari sausage
+      </span>
+        </div>
+        <p class="footer-tagline">世界の食卓を、職人の手で。</p>
+      </div>
+
+      <nav aria-label="フッターナビゲーション">
+        <ul class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">商品</a></li>
+          <li><a href="craft.html">こだわり</a></li>
+          <li><a href="story.html">物語</a></li>
+          <li><a href="store.html">店舗</a></li>
+          <li><a href="store.html#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Hayari Sausage. All rights reserved.</p>
+      <address class="footer-addr">
+        山梨県上野原市 &nbsp;·&nbsp; Uenohara, Yamanashi
+      </address>
+    </div>
+
   </div>
 </footer>
 
+<!-- ============================================================
+     SCRIPTS — インライン・外部依存なし
+     ============================================================ -->
 <script>
-  (function () {
-    var root = document.documentElement;
-    var btn = document.getElementById('themeToggle');
-    var label = document.getElementById('themeLabel');
-    var KEY = 'hayari-theme';
+(function () {
+  'use strict';
 
-    function apply(theme) {
-      if (theme === 'dark') {
-        root.setAttribute('data-theme', 'dark');
-        label.textContent = 'Light';
-      } else {
-        root.removeAttribute('data-theme');
-        label.textContent = 'Dark';
+  /* ============================================================
+     ヒーロー: スクロール連動カード拡大
+     CSS scroll-driven animations が使えない場合の JS フォールバック
+     ============================================================ */
+
+  var heroCard       = document.getElementById('heroCard');
+  var heroOverlay    = document.getElementById('heroOverlayText');
+  var scrollArea     = document.querySelector('.hero-scroll-area');
+  var reduced        = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll-driven animations サポート確認 */
+  var supportsScrollDriven = CSS.supports('animation-timeline', 'scroll()');
+
+  if (!reduced) {
+
+    if (!supportsScrollDriven) {
+      /* === フォールバック: scroll イベント + transform ===
+         仕様書参照: IntersectionObserver トリガー型が本命パターン
+         実装: スクロール量に応じて width/height を直接計算して変化させる */
+
+      var heroScrollAreaHeight = 0;
+
+      function updateHeroScrollAreaHeight() {
+        heroScrollAreaHeight = scrollArea ? scrollArea.offsetHeight : window.innerHeight * 2.2;
       }
-    }
+      updateHeroScrollAreaHeight();
+      window.addEventListener('resize', updateHeroScrollAreaHeight, { passive: true });
 
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (saved === 'dark' || saved === 'light') {
-      apply(saved);
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      apply('dark');
+      /* モバイルかどうかで初期サイズを変える */
+      function isMobile() { return window.innerWidth <= 768; }
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+
+      /* easing: cubic-bezier(0.4, 0, 0.2, 1) の近似 */
+      function ease(t) {
+        /* ease-in-out cubic */
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      var IS_FULLSCREEN = false;
+      var RAF_ID = null;
+
+      function updateHero() {
+        RAF_ID = null;
+        var scrollY   = window.scrollY;
+        var heroH     = heroScrollAreaHeight;
+        /* スクロール 0〜(heroH * 0.55) の範囲でアニメーション */
+        var progress  = clamp01(scrollY / (heroH * 0.55));
+        var eased     = ease(progress);
+
+        var startW = isMobile() ? 60 : 29;  /* vw */
+        var startH = isMobile() ? 32 : 28;  /* vh */
+        var endW   = 100;
+        var endH   = 100;
+
+        var currentW  = lerp(startW, endW, eased);
+        var currentH  = lerp(startH, endH, eased);
+        var radius    = lerp(2, 0, eased);
+
+        heroCard.style.width        = currentW + 'vw';
+        heroCard.style.height       = currentH + 'vh';
+        heroCard.style.borderRadius = radius + 'px';
+
+        /* フルスクリーン判定: 95%以上で判定 */
+        var nearFull = eased > 0.95;
+        if (nearFull && !IS_FULLSCREEN) {
+          IS_FULLSCREEN = true;
+          heroOverlay.classList.add('visible');
+          heroOverlay.setAttribute('aria-hidden', 'false');
+        } else if (!nearFull && IS_FULLSCREEN) {
+          IS_FULLSCREEN = false;
+          heroOverlay.classList.remove('visible');
+          heroOverlay.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      function onScroll() {
+        if (RAF_ID) return;
+        RAF_ID = requestAnimationFrame(updateHero);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      updateHero(); /* 初期状態 */
+
     } else {
-      apply('light');
+      /* === CSS scroll-driven animations が有効な場合 ===
+         CSS側のアニメーションに任せ、JSはオーバーレイ表示のみ担当 */
+
+      var RAF_SD_ID = null;
+      var IS_FULLSCREEN_SD = false;
+
+      function checkFullscreenSD() {
+        RAF_SD_ID = null;
+        var rect = heroCard.getBoundingClientRect();
+        /* カードが画面幅の95%以上 = フルスクリーン判定 */
+        var ratio = rect.width / window.innerWidth;
+        var nearFull = ratio > 0.94;
+        if (nearFull !== IS_FULLSCREEN_SD) {
+          IS_FULLSCREEN_SD = nearFull;
+          if (nearFull) {
+            heroOverlay.classList.add('visible');
+            heroOverlay.setAttribute('aria-hidden', 'false');
+          } else {
+            heroOverlay.classList.remove('visible');
+            heroOverlay.setAttribute('aria-hidden', 'true');
+          }
+        }
+      }
+
+      function onScrollSD() {
+        if (RAF_SD_ID) return;
+        RAF_SD_ID = requestAnimationFrame(checkFullscreenSD);
+      }
+
+      window.addEventListener('scroll', onScrollSD, { passive: true });
     }
 
-    btn.addEventListener('click', function () {
-      var isDark = root.hasAttribute('data-theme');
-      var next = isDark ? 'light' : 'dark';
-      apply(next);
-      try { localStorage.setItem(KEY, next); } catch (e) {}
+  } else {
+    /* reduced-motion: カード縮退・テキスト即表示 */
+    heroCard.style.width         = '60vw';
+    heroCard.style.height        = '52vh';
+    heroCard.style.borderRadius  = '2px';
+    heroCard.style.animation     = 'none';
+    heroOverlay.classList.add('visible');
+    heroOverlay.setAttribute('aria-hidden', 'false');
+  }
+
+  /* ============================================================
+     スクロール出現アニメーション (IntersectionObserver)
+     ============================================================ */
+  if (!reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -32px 0px'
     });
-  })();
+
+    document.querySelectorAll('.reveal, .reveal-slow').forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal, .reveal-slow').forEach(function (el) {
+      el.classList.add('visible');
+    });
+  }
+
+  /* ============================================================
+     サイドナビ: スクロール位置でactiveを変える
+     ============================================================ */
+  var sideNavLinks = document.querySelectorAll('.side-nav a[data-section]');
+  var sectionEls   = [];
+
+  sideNavLinks.forEach(function (link) {
+    var id = link.getAttribute('data-section');
+    var el = document.getElementById(id);
+    if (el) sectionEls.push({ el: el, link: link });
+  });
+
+  var SNRAF = null;
+  function updateSideNav() {
+    SNRAF = null;
+    var scrollMid = window.scrollY + window.innerHeight * 0.4;
+    var active    = null;
+
+    sectionEls.forEach(function (item) {
+      if (item.el.offsetTop <= scrollMid) {
+        active = item;
+      }
+    });
+
+    sideNavLinks.forEach(function (l) { l.classList.remove('active'); });
+    if (active) active.link.classList.add('active');
+  }
+
+  window.addEventListener('scroll', function () {
+    if (SNRAF) return;
+    SNRAF = requestAnimationFrame(updateSideNav);
+  }, { passive: true });
+
+  updateSideNav();
+
+})();
+
+/*
+  === Phase D (Framer Motion) 実装メモ ===
+  本実装では useScroll + useTransform でスクロール連動拡大を実現する。
+
+  const { scrollY } = useScroll();
+  const heroW = useTransform(scrollY, [0, heroAreaHeight * 0.55], ['29vw', '100vw']);
+  const heroH = useTransform(scrollY, [0, heroAreaHeight * 0.55], ['28vh', '100vh']);
+  const heroR = useTransform(scrollY, [0, heroAreaHeight * 0.55], [2, 0]);
+
+  <motion.div style={{ width: heroW, height: heroH, borderRadius: heroR }} />
+
+  observスタイルが必要な場合は実測から「スクロールトリガー型」にする:
+  scrollY > 50 で controls.start({ width: '51vw', height: '50vh', transition: { duration: 0.27, ease: [0.4,0,0.2,1] } })
+  .then(() => controls.start({ width: '100vw', height: '100vh', transition: { duration: 0 } }))
+*/
 </script>
 
 </body>

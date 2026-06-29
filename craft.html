@@ -3,463 +3,1134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>hayari — こだわり | 引き算で、本物に近づく。</title>
-<link rel="stylesheet" href="styles.css">
+<title>ハヤリソーセージ — こだわり | 引き算で、本物に近づく。</title>
+<meta name="description" content="結着剤に頼らない。できないことも、隠さない。眠った素材を、もう一度。引き算で本物に近づく、ハヤリソーセージのものづくり哲学。">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ============================================================
+   TOKENS — モノクロ + 金茶ごく僅か（ダークモード廃止・単一テーマ）
+   ============================================================ */
+:root {
+  --bg:           #FFFFFF;
+  --bg-off:       #FAFAF8;
+  --bg-off2:      #F5F5F3;
+  --ink:          #1A1A1A;
+  --ink-sub:      #6F6F6D;
+  --rule:         #E6E6E3;
+  --immersion:    #141414; /* Project Story セクション専用 */
+  --immersion-sub:#2A2A28;
+  --immersion-tx: #F0F0EE;
+  --immersion-muted: #9A9A98;
+  --gold:         #B08A00;
+  --gold-light:   #D0B000;
 
-  html { scroll-behavior: smooth; }
+  --font-serif:   'Noto Serif JP', 'Yu Mincho', '游明朝', Georgia, serif;
+  --font-sans:    'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  --font-roman:   'EB Garamond', Georgia, serif;
 
-  body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: var(--font-sans-ja);
-    font-weight: 400;
-    line-height: 1.85;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
+  --track-wide:   0.25em;
+  --track-xl:     0.4em;
 
-  .wrap {
-    width: 100%;
-    max-width: 1160px;
-    margin-inline: auto;
-    padding-inline: var(--space-md);
-  }
+  --section-py:   128px;
+  --section-py-sm:80px;
+  --container:    1080px;
+  --pad-x:        48px;
+}
 
-  /* ── Shared editorial label ─────────────────────────── */
-  .eyebrow {
-    font-family: var(--font-serif-en);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .eyebrow::before {
-    content: '';
-    display: block;
-    width: 22px;
-    height: 1px;
-    background-color: currentColor;
-    flex: none;
-  }
+/* ============================================================
+   RESET + BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
 
-  /* ── Header (共通) ───────────────────────────────────── */
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    min-height: 60px;
-  }
-  .brand {
-    display: flex;
-    flex-direction: column;
-    line-height: 1;
-    text-decoration: none;
-    padding: 6px 0;
-  }
-  .brand-mark {
-    font-family: var(--font-serif-en);
-    font-size: 26px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    color: var(--text);
-  }
-  .brand-sub {
-    font-family: var(--font-sans-ja);
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-top: 4px;
-  }
-  .theme-toggle {
-    flex: none;
-    min-height: 44px;
-    min-width: 44px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-family: var(--font-serif-en);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    cursor: pointer;
-    background: none;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 0 12px;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-  .toggle-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent); flex: none; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
 
-  .site-nav { border-top: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
-  .site-nav::-webkit-scrollbar { display: none; }
-  .nav-list { display: flex; list-style: none; gap: 4px; min-width: max-content; }
-  .nav-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    font-family: var(--font-sans-ja);
-    font-size: 13px;
-    color: var(--text-muted);
-    text-decoration: none;
-    white-space: nowrap;
-    border-bottom: 2px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-  .nav-link:hover { color: var(--text); }
-  .nav-link[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
-  .nav-en {
-    font-family: var(--font-serif-en);
-    font-size: 9px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-left: 7px;
-  }
-  .nav-link[aria-current="page"] .nav-en { color: var(--accent); }
+img { display: block; max-width: 100%; }
+a   { color: inherit; text-decoration: none; }
+address { font-style: normal; }
 
-  /* ── Intro ───────────────────────────────────────────── */
-  .page-intro { padding-top: var(--space-lg); padding-bottom: var(--space-md); }
-  .intro-h1 {
-    font-family: var(--font-serif-ja);
-    font-weight: 600;
-    font-size: clamp(28px, 7vw, 48px);
-    line-height: 1.34;
-    letter-spacing: 0.01em;
-    color: var(--text);
-    margin-top: var(--space-md);
-    text-wrap: balance;
-  }
-  .intro-lead {
-    font-size: 15px;
-    line-height: 1.95;
-    color: var(--text-muted);
-    max-width: 56ch;
-    margin-top: var(--space-md);
-  }
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
 
-  /* ── Craft section (alternating) ─────────────────────── */
-  .craft-section { padding-block: var(--space-xl); border-top: 1px solid var(--border); }
-  .craft-grid {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-  }
-  .craft-text { display: flex; flex-direction: column; align-items: flex-start; }
-  .craft-num {
-    font-family: var(--font-serif-en);
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    color: var(--text-muted);
-    margin-bottom: var(--space-sm);
-  }
-  .craft-h2 {
-    font-family: var(--font-serif-ja);
-    font-weight: 600;
-    font-size: clamp(22px, 5.5vw, 32px);
-    line-height: 1.4;
-    color: var(--text);
-    margin-top: var(--space-xs);
-  }
-  .craft-body {
-    font-size: 14px;
-    line-height: 1.95;
-    color: var(--text-muted);
-    max-width: 50ch;
-    margin-top: var(--space-md);
-  }
-  .craft-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-    margin-top: var(--space-lg);
-    list-style: none;
-  }
-  .craft-tags li {
-    font-family: var(--font-serif-en);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 5px 10px;
-  }
+hr.rule {
+  border: none;
+  border-top: 1px solid var(--rule);
+}
 
-  /* image slot */
-  .craft-media { width: 100%; }
-  .image-slot {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 5 / 4;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background-color: var(--surface);
-    background-image: repeating-linear-gradient(
-      135deg,
-      transparent 0,
-      transparent 11px,
-      var(--surface-2) 11px,
-      var(--surface-2) 12px
-    );
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .slot-frame {
-    position: absolute;
-    inset: 14px;
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    text-align: center;
-  }
-  .slot-frame code {
-    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-  }
-  .slot-frame span {
-    font-family: var(--font-sans-ja);
-    font-size: 10px;
-    color: var(--text-muted);
-  }
+/* ============================================================
+   TYPOGRAPHY UTILS
+   ============================================================ */
+.label-sm {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+}
 
-  /* ── 燻し immersion band ─────────────────────────────── */
-  /* data-theme="dark" をローカルに付与し、両モードで暖白テキストを担保 */
-  .craft-immersion {
-    background-color: var(--immersion);
-    color: var(--text);
-    border-top: none;
-    position: relative;
-  }
-  .craft-immersion .eyebrow { color: var(--accent); }
-  .craft-immersion .craft-h2 { color: var(--text); }
-  .craft-immersion .craft-body { color: var(--text-muted); }
-  .craft-immersion .image-slot { background-color: var(--surface); }
-  .band-kicker {
-    font-family: var(--font-serif-en);
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: block;
-    margin-bottom: var(--space-sm);
-  }
+.section-num {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+}
+.section-num::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
 
-  /* ── Footer (共通) ───────────────────────────────────── */
-  .site-footer {
-    border-top: 1px solid var(--border);
-    background-color: var(--surface-2);
-    padding-block: var(--space-lg);
-  }
-  .footer-inner { display: flex; flex-direction: column; gap: var(--space-sm); }
-  .footer-mark { font-family: var(--font-serif-en); font-size: 22px; font-weight: 500; color: var(--text); }
-  .footer-note { font-size: 12px; color: var(--text-muted); line-height: 1.7; max-width: 50ch; }
-  .footer-copy { font-family: var(--font-serif-en); font-size: 10px; letter-spacing: 0.1em; color: var(--text-muted); margin-top: var(--space-xs); }
+.serif-heading {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.65;
+}
 
-  /* ── Tablet / desktop ────────────────────────────────── */
-  @media (min-width: 720px) {
-    .wrap { padding-inline: var(--space-lg); }
-    .site-nav { border-top: none; overflow: visible; }
-    .header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-lg);
-      min-height: 72px;
-    }
-    .header-row .site-nav { flex: 1; }
-    .header-row .nav-list { justify-content: flex-end; min-width: 0; }
-  }
+/* ============================================================
+   CTA PATTERNS (ink/outline only — no color fill)
+   ============================================================ */
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-roman);
+  font-size: 11px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 4px;
+  transition: gap 0.35s ease;
+  width: fit-content;
+  min-height: 44px;
+  align-items: flex-end;
+  padding-top: 4px;
+}
+.cta-link:hover { gap: 26px; }
+.cta-link .arr { font-size: 14px; line-height: 1; }
 
-  @media (min-width: 900px) {
-    .craft-grid {
-      flex-direction: row;
-      align-items: center;
-      gap: var(--space-xl);
-    }
-    .craft-grid .craft-text { flex: 1 1 46%; }
-    .craft-grid .craft-media { flex: 1 1 54%; }
-    .craft-grid.reverse { flex-direction: row-reverse; }
-    .craft-media .image-slot { max-width: 520px; }
-  }
+.cta-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-roman);
+  font-size: 11px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--immersion-tx);
+  border-bottom: 1px solid var(--immersion-sub);
+  padding-bottom: 4px;
+  transition: gap 0.35s ease, border-color 0.2s;
+  width: fit-content;
+  min-height: 44px;
+  align-items: flex-end;
+  padding-top: 4px;
+}
+.cta-outline:hover { gap: 26px; border-color: var(--immersion-tx); }
+.cta-outline .arr { font-size: 14px; line-height: 1; }
 
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; scroll-behavior: auto; }
+.view-more {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  transition: color 0.2s, gap 0.35s;
+  min-height: 44px;
+  padding-bottom: 4px;
+  padding-top: 4px;
+}
+.view-more:hover { color: var(--ink); gap: 20px; }
+.view-more .arr { font-size: 12px; }
+
+/* ============================================================
+   SCROLL ANIMATION — 「静かに立ち上がる」
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* stagger用 */
+.reveal-d1 { transition-delay: 0.10s; }
+.reveal-d2 { transition-delay: 0.20s; }
+.reveal-d3 { transition-delay: 0.30s; }
+.reveal-d4 { transition-delay: 0.40s; }
+.reveal-d5 { transition-delay: 0.50s; }
+.reveal-d6 { transition-delay: 0.60s; }
+
+/* 没入帯の「空気が変わる」フェード（長め） */
+.reveal-slow {
+  opacity: 0;
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(24px);
+}
+.reveal-slow.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-slow {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
+}
+
+/* ============================================================
+   IMAGE PLACEHOLDER
+   ============================================================ */
+.img-box {
+  position: relative;
+  background: var(--bg-off);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+.img-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 11px,
+    var(--rule) 11px,
+    var(--rule) 12px
+  );
+  opacity: 0.35;
+}
+.img-box .img-tag {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  background: var(--bg);
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 200;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+/* ロゴ */
+.logo-wrap {
+  flex-shrink: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  max-width: 160px;
+  overflow: hidden;
+}
+.logo-wrap img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Nav */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+nav a {
+  font-family: var(--font-roman);
+  font-size: 11px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+nav a:hover { color: var(--ink); }
+nav a.active { color: var(--ink); border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+
+@media (max-width: 768px) {
+  .header-inner { padding: 0 24px; }
+  nav { display: none; }
+  :root { --section-py: 80px; --section-py-sm: 52px; --pad-x: 24px; }
+}
+
+/* ============================================================
+   SIDE NAV (PC only) — j-cat流 縦ナビ
+   ============================================================ */
+.side-nav {
+  position: fixed;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+}
+.side-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  opacity: 0.5;
+  transition: opacity 0.25s, color 0.25s;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+.side-nav a:hover,
+.side-nav a.active {
+  opacity: 1;
+  color: var(--ink);
+}
+.side-nav a.active::before {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 20px;
+  background: var(--gold);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 1180px) {
+  .side-nav { display: none; }
+}
+
+/* ============================================================
+   FOOTER — 白基調（j-cat準拠: フッターも白）
+   ============================================================ */
+footer {
+  background: var(--bg);
+  color: var(--ink);
+  padding: var(--section-py) 0 72px;
+  border-top: 1px solid var(--rule);
+}
+
+.footer-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 64px;
+  padding-bottom: 72px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 52px;
+}
+
+.footer-logo-wrap { height: 26px; margin-bottom: 24px; }
+.footer-logo-wrap img { height: 100%; width: auto; }
+
+.footer-tagline {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 0.07em;
+  color: var(--ink-sub);
+}
+
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 140px);
+  gap: 14px 40px;
+  list-style: none;
+}
+.footer-nav a {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  transition: color 0.2s;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.footer-nav a:hover { color: var(--ink); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-copy {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-wide);
+  color: var(--ink-sub);
+}
+.footer-addr {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-sub);
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .footer-inner { padding: 0 24px; }
+  .footer-top { flex-direction: column; gap: 48px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .footer-addr { text-align: left; }
+}
+
+/* ============================================================
+   MISC
+   ============================================================ */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+
+/* ============================================================
+   CRAFT PAGE — こだわりページ固有スタイル
+   ============================================================ */
+
+/* ページ上部オフセット（固定ヘッダー分） */
+.page-body {
+  padding-top: 64px;
+}
+
+/* ── ページヒーロー ──────────────────────────────────────── */
+.craft-hero {
+  padding: calc(var(--section-py) * 1.1) 0 var(--section-py);
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 薄い縦グリッド装飾（ホームのworld帯と同手法） */
+.craft-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 59px,
+    rgba(26,26,26,0.025) 59px,
+    rgba(26,26,26,0.025) 60px
+  );
+  pointer-events: none;
+}
+
+.craft-hero-inner {
+  position: relative;
+}
+
+.craft-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  margin-bottom: 40px;
+}
+.craft-hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.craft-hero-h1 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(32px, 5.5vw, 68px);
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin-bottom: 44px;
+  max-width: 18ch;
+}
+
+.craft-hero-lead {
+  font-size: 13px;
+  line-height: 2.2;
+  color: var(--ink-sub);
+  max-width: 44ch;
+}
+
+/* ── 原則節 共通 ─────────────────────────────────────────── */
+.craft-principle {
+  padding: var(--section-py) 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+/* 白地と薄オフ白を交互に */
+.craft-principle:nth-child(even) {
+  background: var(--bg-off);
+}
+
+.principle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+/* テキスト左・写真右 */
+.principle-text {
+  padding: 0 72px 0 0;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.principle-media {
+  padding: 0 0 0 72px;
+  display: flex;
+  align-items: center;
+}
+
+/* 反転レイアウト（偶数番原則）*/
+.principle-grid.reverse .principle-text {
+  order: 2;
+  padding: 0 0 0 72px;
+  border-right: none;
+  border-left: 1px solid var(--rule);
+}
+.principle-grid.reverse .principle-media {
+  order: 1;
+  padding: 0 72px 0 0;
+}
+
+.principle-num {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  margin-bottom: 28px;
+}
+.principle-num::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.principle-en {
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.principle-h2 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(22px, 2.8vw, 36px);
+  line-height: 1.55;
+  letter-spacing: 0.07em;
+  color: var(--ink);
+  margin-bottom: 32px;
+}
+
+.principle-pull {
+  border-left: 2px solid var(--gold);
+  padding-left: 22px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+
+.principle-body {
+  font-size: 13px;
+  line-height: 2.2;
+  color: var(--ink-sub);
+  margin-bottom: 20px;
+}
+.principle-body:last-of-type { margin-bottom: 0; }
+
+.principle-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+  list-style: none;
+}
+.principle-tags li {
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  border: 1px solid var(--rule);
+  padding: 5px 12px;
+}
+
+/* 写真プレースホルダ枠 */
+.craft-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--bg-off);
+  border: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+.craft-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 11px,
+    var(--rule) 11px,
+    var(--rule) 12px
+  );
+  opacity: 0.3;
+}
+.craft-photo .img-tag {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  background: var(--bg);
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+}
+
+/* ── エシカル宣言帯（白地・縦並び） ─────────────────────── */
+.craft-ethical {
+  padding: var(--section-py) 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg-off2);
+}
+
+.ethical-inner {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 96px;
+  align-items: start;
+}
+
+.ethical-sidebar {
+  position: sticky;
+  top: 88px;
+}
+
+.ethical-sidebar .serif-heading {
+  font-size: clamp(18px, 2vw, 24px);
+  margin-top: 20px;
+  color: var(--ink);
+}
+
+.ethical-content p {
+  font-size: 13px;
+  line-height: 2.2;
+  color: var(--ink-sub);
+  margin-bottom: 28px;
+}
+.ethical-content p:last-child { margin-bottom: 0; }
+
+.ethical-pull {
+  border-left: 2px solid var(--gold);
+  padding-left: 22px;
+  color: var(--ink) !important;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 14px !important;
+  line-height: 2 !important;
+  margin-bottom: 32px !important;
+}
+
+/* ── CTAバンド ───────────────────────────────────────────── */
+.section-cta {
+  padding: var(--section-py) 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.cta-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 80px;
+  align-items: center;
+}
+
+.cta-h2 {
+  font-size: clamp(22px, 2.4vw, 34px);
+  margin: 20px 0 20px;
+}
+
+.cta-copy {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--ink-sub);
+  max-width: 40ch;
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* ── レスポンシブ ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .principle-grid,
+  .principle-grid.reverse {
+    grid-template-columns: 1fr;
+  }
+  .principle-text,
+  .principle-grid.reverse .principle-text {
+    order: 1;
+    padding: 0 0 52px;
+    border-right: none;
+    border-left: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .principle-media,
+  .principle-grid.reverse .principle-media {
+    order: 2;
+    padding: 52px 0 0;
+  }
+  .craft-photo { aspect-ratio: 5 / 4; }
+
+  .ethical-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .ethical-sidebar { position: static; }
+
+  .cta-inner { grid-template-columns: 1fr; gap: 44px; }
+}
 </style>
 </head>
+
 <body>
 
-<header class="site-header">
-  <div class="wrap header-row">
-    <div class="header-inner">
-      <a href="index.html" class="brand" aria-label="hayari ホーム">
-        <span class="brand-mark">hayari</span>
-        <span class="brand-sub">Natural Craft Sausage</span>
-      </a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="ライト・ダーク切替">
-        <span class="toggle-dot" aria-hidden="true"></span>
-        <span id="themeLabel">Dark</span>
-      </button>
-    </div>
-    <nav class="site-nav" aria-label="メインナビゲーション">
-      <ul class="nav-list">
-        <li><a class="nav-link" href="index.html">Home</a></li>
-        <li><a class="nav-link" href="products.html">商品<span class="nav-en">Products</span></a></li>
-        <li><a class="nav-link" href="#" aria-current="page">こだわり<span class="nav-en">Craft</span></a></li>
-        <li><a class="nav-link" href="story.html">物語<span class="nav-en">Story</span></a></li>
-        <li><a class="nav-link" href="store.html">店舗<span class="nav-en">Store</span></a></li>
-      </ul>
+<!-- サイドナビ (PC only) -->
+<nav class="side-nav" aria-label="セクションナビゲーション">
+  <li><a href="#principle-01" data-section="principle-01">Subtraction</a></li>
+  <li><a href="#principle-02" data-section="principle-02">Honesty</a></li>
+  <li><a href="#principle-03" data-section="principle-03">Cycle</a></li>
+  <li><a href="#ethical" data-section="ethical">Ethical</a></li>
+</nav>
+
+<!-- ============================================================
+     HEADER（v3と同一・アクティブをこだわりに移す）
+     ============================================================ -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo-wrap" aria-label="ハヤリソーセージ トップへ">
+      <img src="assets/logo-wordmark.png"
+           alt="ハヤリソーセージ"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <span style="display:none; font-family: \'EB Garamond\', Georgia, serif; font-size:14px; letter-spacing:0.05em; color:var(--ink); align-items:center;">
+        hayari sausage
+      </span>
+    </a>
+
+    <nav aria-label="メインナビゲーション">
+      <a href="index.html">Home</a>
+      <a href="products.html">商品</a>
+      <a href="craft.html" class="active" aria-current="page">こだわり</a>
+      <a href="story.html">物語</a>
+      <a href="store.html">店舗</a>
     </nav>
   </div>
 </header>
 
-<main>
+<!-- ============================================================
+     MAIN
+     ============================================================ -->
+<main class="page-body">
 
-  <!-- ── Intro ── -->
-  <section class="page-intro">
-    <div class="wrap">
-      <span class="eyebrow">Craft · こだわり</span>
-      <h1 class="intro-h1">引き算で、本物に近づく。</h1>
-      <p class="intro-lead">中身も外側も、余計なものを足さない。素材の力を信じて削ぎ落とし、できることとできないことを正直に伝える。ハヤリのモノづくりは、足し算ではなく引き算で本物に近づいていきます。</p>
+<!-- ============================================================
+     ページヒーロー — 「引き算で、本物に近づく。」
+     ============================================================ -->
+<section class="craft-hero" aria-labelledby="craft-h1">
+  <div class="container">
+    <div class="craft-hero-inner">
+      <p class="craft-hero-eyebrow reveal">Craft · こだわり</p>
+      <h1 class="craft-hero-h1 serif-heading reveal reveal-d1" id="craft-h1">
+        引き算で、<br>本物に近づく。
+      </h1>
+      <p class="craft-hero-lead reveal reveal-d2">
+        中身も外側も、余計なものを足さない。素材の力を信じて削ぎ落とし、できることとできないことを正直に伝える。ハヤリのモノづくりは、足し算ではなく引き算で本物に近づいていきます。
+      </p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── 01 引き算製法 ── -->
-  <section class="craft-section">
-    <div class="wrap craft-grid">
-      <div class="craft-text">
-        <span class="craft-num">01 / 引き算製法</span>
-        <span class="eyebrow">Subtraction</span>
-        <h2 class="craft-h2">結着剤に頼らない。</h2>
-        <p class="craft-body">結着剤（リン酸塩）などを用いず、お肉のタンパク質の力を科学的に引き出すことで、素材の輪郭がぼやけない、嘘のない完璧なぷりっとした食感を生み出します。人工的なもので作り込まない自然派製法を徹底します。流通の都合に合わせて人工的に作り込まれた、どれも同じような味のソーセージではありません。「素材本来の、本当の美味しさはどこにあるんだろう？」と、私たちはいつもそっと立ち止まって考えています。</p>
-        <ul class="craft-tags">
+<!-- ============================================================
+     § 01 — 引き算製法「結着剤に頼らない。」
+     ============================================================ -->
+<section class="craft-principle" id="principle-01" aria-labelledby="principle-h2-01">
+  <div class="container">
+    <div class="principle-grid">
+
+      <div class="principle-text reveal">
+        <p class="principle-num">01 &nbsp;—&nbsp; 引き算製法</p>
+        <span class="principle-en">Subtraction</span>
+        <h2 class="principle-h2" id="principle-h2-01">結着剤に頼らない。</h2>
+        <p class="principle-pull">
+          結着剤（リン酸塩）などを用いず、お肉のタンパク質の力を科学的に引き出すことで、素材の輪郭がぼやけない、嘘のない完璧なぷりっとした食感を生み出します。
+        </p>
+        <p class="principle-body">
+          人工的なもので作り込まない自然派製法を徹底します。流通の都合に合わせて人工的に作り込まれた、どれも同じような味のソーセージではありません。「素材本来の、本当の美味しさはどこにあるんだろう？」と、私たちはいつもそっと立ち止まって考えています。
+        </p>
+        <ul class="principle-tags">
           <li>リン酸塩 不使用</li>
           <li>素材の力</li>
           <li>ぷりっとした食感</li>
         </ul>
       </div>
-      <div class="craft-media">
-        <figure class="image-slot" aria-label="こだわり写真プレースホルダ">
-          <div class="slot-frame"><code>[ craft-image ]</code><span>製法カット — 差し替え予定</span></div>
-        </figure>
-      </div>
-    </div>
-  </section>
 
-  <!-- ── 02 ごまかさない開示（燻し immersion 帯） ── -->
-  <section class="craft-section craft-immersion" data-theme="dark">
-    <div class="wrap craft-grid reverse">
-      <div class="craft-text">
-        <span class="band-kicker">Smoked · 誠実な現在地</span>
-        <span class="craft-num">02 / ごまかさない開示</span>
-        <h2 class="craft-h2">できないことも、隠さない。</h2>
-        <p class="craft-body">100%の脱プラがすぐには叶わないジレンマを抱えながらも、植物由来の包材を取り入れるなど、いまできる限界の引き算に挑み続けています。理想を並べるだけでなく、不完全さも含めて誠実に向き合う工程そのものが、私たちの誇りです。私たちの“現在地”を包み隠さずオープンにしながら、一切の妥協をしない「引き算」のモノづくりを続けていきます。</p>
-        <ul class="craft-tags">
+      <div class="principle-media reveal reveal-d2">
+        <div class="craft-photo" role="img" aria-label="引き算製法の写真（差し替え予定）">
+          <span class="img-tag">craft-image · 製法カット</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     § 02 — ごまかさない開示「できないことも、隠さない。」
+     ============================================================ -->
+<section class="craft-principle" id="principle-02" aria-labelledby="principle-h2-02">
+  <div class="container">
+    <div class="principle-grid reverse">
+
+      <div class="principle-text reveal">
+        <p class="principle-num">02 &nbsp;—&nbsp; ごまかさない開示</p>
+        <span class="principle-en">Honest Disclosure</span>
+        <h2 class="principle-h2" id="principle-h2-02">できないことも、隠さない。</h2>
+        <p class="principle-pull">
+          足し算ではなく引き算で、いまできる限界まで余計なものを削ぎ落とす。できることもできないことも、私たちの"現在地"を包み隠さず開示します。
+        </p>
+        <p class="principle-body">
+          理想を並べるだけでなく、不完全さも含めて誠実に向き合う工程そのものが、私たちの誇りです。一気に世の中の仕組みをすべて変えることはできません。100%の脱プラがすぐには叶わないジレンマを抱えながらも、植物由来の包材を取り入れるなど、いまできる限界の引き算に挑み続けています。
+        </p>
+        <p class="principle-body">
+          私たちの"現在地"を包み隠さずオープンにしながら、一切の妥協をしない「引き算」のモノづくりを続けていきます。
+        </p>
+        <ul class="principle-tags">
           <li>植物由来 包材</li>
           <li>いまできる限界</li>
           <li>現在地のオープン発信</li>
         </ul>
       </div>
-      <div class="craft-media">
-        <figure class="image-slot" aria-label="こだわり写真プレースホルダ">
-          <div class="slot-frame"><code>[ craft-image ]</code><span>包材カット — 差し替え予定</span></div>
-        </figure>
-      </div>
-    </div>
-  </section>
 
-  <!-- ── 03 小さな循環 ── -->
-  <section class="craft-section">
-    <div class="wrap craft-grid">
-      <div class="craft-text">
-        <span class="craft-num">03 / 小さな循環</span>
-        <span class="eyebrow">Small Loop</span>
-        <h2 class="craft-h2">眠った素材を、もう一度。</h2>
-        <p class="craft-body">地域の眠っている食材や、形が揃わないだけで捨てられてしまうおいしい命を、とびきりの一皿へと生まれ変わらせます。食品ロスをなくしていく持続可能な循環を大切にします。それは、大量消費の波から一歩離れ、豊かな食文化と自然環境を、そのまま次の世代へ手渡していくための「未来へのバトン」です。</p>
-        <ul class="craft-tags">
+      <div class="principle-media reveal reveal-d2">
+        <div class="craft-photo" role="img" aria-label="包材・開示の写真（差し替え予定）">
+          <span class="img-tag">craft-image · 包材カット</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     § 03 — 小さな循環「眠った素材を、もう一度。」
+     ============================================================ -->
+<section class="craft-principle" id="principle-03" aria-labelledby="principle-h2-03">
+  <div class="container">
+    <div class="principle-grid">
+
+      <div class="principle-text reveal">
+        <p class="principle-num">03 &nbsp;—&nbsp; 小さな循環</p>
+        <span class="principle-en">Small Loop</span>
+        <h2 class="principle-h2" id="principle-h2-03">眠った素材を、もう一度。</h2>
+        <p class="principle-pull">
+          ソーセージの始まりは、命を大切に使い切る知恵でした。自然の恵みを一滴も無駄にせず、冬を越すために長く保存しようとした、はるか昔の人類の工夫です。
+        </p>
+        <p class="principle-body">
+          地域の眠っている食材や、形が揃わないだけで捨てられてしまうおいしい命を、その土地の風景や物語ごとギュッと腸に詰め込み、とびきりの一皿へと生まれ変わらせます。食品ロスをなくしていく持続可能な循環を大切にします。
+        </p>
+        <p class="principle-body">
+          それは、大量消費の波から一歩離れ、豊かな食文化と自然環境を、そのまま次の世代へ手渡していくための「未来へのバトン」です。
+        </p>
+        <ul class="principle-tags">
           <li>規格外 食材</li>
           <li>地域の素材</li>
           <li>食品ロス削減</li>
         </ul>
       </div>
-      <div class="craft-media">
-        <figure class="image-slot" aria-label="こだわり写真プレースホルダ">
-          <div class="slot-frame"><code>[ craft-image ]</code><span>素材カット — 差し替え予定</span></div>
-        </figure>
+
+      <div class="principle-media reveal reveal-d2">
+        <div class="craft-photo" role="img" aria-label="素材・循環の写真（差し替え予定）">
+          <span class="img-tag">craft-image · 素材カット</span>
+        </div>
       </div>
+
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- ============================================================
+     § 04 — エシカルの現在地（白地・余白広く）
+     ============================================================ -->
+<section class="craft-ethical" id="ethical" aria-labelledby="ethical-h2">
+  <div class="container">
+    <div class="ethical-inner">
+
+      <div class="ethical-sidebar reveal">
+        <p class="section-num">04 &nbsp;—&nbsp; Ethical</p>
+        <h2 class="serif-heading ethical-sidebar" id="ethical-h2" style="font-size: clamp(18px,2vw,24px); margin-top: 20px;">
+          いまの<br>私たちの<br>現在地。
+        </h2>
+      </div>
+
+      <div class="ethical-content reveal reveal-d1">
+        <p class="ethical-pull">
+          一気に世の中の仕組みをすべて変えることはできません。100%の脱プラがすぐには叶わないジレンマを抱えながらも、植物由来の包材を取り入れるなど、いまできる限界の引き算に挑み、私たちの"現在地"を包み隠さずオープンにしながら、ものづくりを続けていきます。
+        </p>
+        <p>
+          結着剤（リン酸塩）などを用いず、お肉のタンパク質の力を科学的に引き出すことで、素材の輪郭がぼやけない、嘘のない完璧なぷりっとした食感を生み出します。足し算ではなく引き算で、いまできる限界まで余計なものを削ぎ落とす。
+        </p>
+        <p>
+          できることもできないことも、私たちの"現在地"を包み隠さず開示します。理想を並べるだけでなく、不完全さも含めて誠実に向き合う工程そのものが、私たちの誇りです。
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTAバンド
+     ============================================================ -->
+<section class="section-cta" aria-labelledby="cta-h2">
+  <div class="container">
+    <div class="cta-inner">
+
+      <div>
+        <p class="section-num reveal">まずは、一本から。</p>
+        <h2 class="serif-heading reveal reveal-d1" id="cta-h2"
+            style="font-size: clamp(22px,2.4vw,34px); margin: 20px 0 20px;">
+          気になる一本を、<br>見つけてください。
+        </h2>
+        <p class="cta-copy reveal reveal-d2">
+          商品ページでラインナップをご覧いただけます。お近くで手に取りたい方は、店舗情報をご確認ください。
+        </p>
+      </div>
+
+      <div class="cta-actions reveal reveal-d2">
+        <a href="products.html" class="cta-link" aria-label="商品を見る">
+          商品を見る <span class="arr" aria-hidden="true">→</span>
+        </a>
+        <a href="store.html" class="view-more" aria-label="店舗を見る">
+          店舗を見る <span class="arr" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <span class="footer-mark">hayari</span>
-    <p class="footer-note">世界の食卓を、職人の手で。引き算でつくる自然派ソーセージ。山梨県上野原市より。</p>
-    <span class="footer-copy">© 2026 hayari — Natural Craft Sausage</span>
+<!-- ============================================================
+     FOOTER（v3と同一）
+     ============================================================ -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+
+    <div class="footer-top reveal-slow">
+      <div>
+        <div class="footer-logo-wrap">
+          <img src="assets/logo-wordmark.png"
+               alt="ハヤリソーセージ"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span style="display:none; font-family: \'EB Garamond\', Georgia, serif; font-size:14px; letter-spacing:0.05em; color:var(--ink); align-items:center;">
+        hayari sausage
+      </span>
+        </div>
+        <p class="footer-tagline">世界の食卓を、職人の手で。</p>
+      </div>
+
+      <nav aria-label="フッターナビゲーション">
+        <ul class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">商品</a></li>
+          <li><a href="craft.html">こだわり</a></li>
+          <li><a href="story.html">物語</a></li>
+          <li><a href="store.html">店舗</a></li>
+          <li><a href="store.html#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Hayari Sausage. All rights reserved.</p>
+      <address class="footer-addr">
+        山梨県上野原市 &nbsp;·&nbsp; Uenohara, Yamanashi
+      </address>
+    </div>
+
   </div>
 </footer>
 
+<!-- ============================================================
+     SCRIPTS — スクロール出現 + サイドナビ（v3と同一ロジック）
+     ============================================================ -->
 <script>
-  (function () {
-    var root = document.documentElement;
-    var btn = document.getElementById('themeToggle');
-    var label = document.getElementById('themeLabel');
-    var KEY = 'hayari-theme';
+(function () {
+  'use strict';
 
-    function apply(theme) {
-      if (theme === 'dark') {
-        root.setAttribute('data-theme', 'dark');
-        label.textContent = 'Light';
-      } else {
-        root.removeAttribute('data-theme');
-        label.textContent = 'Dark';
-      }
-    }
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (saved === 'dark' || saved === 'light') {
-      apply(saved);
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      apply('dark');
-    } else {
-      apply('light');
-    }
-
-    btn.addEventListener('click', function () {
-      var isDark = root.hasAttribute('data-theme');
-      var next = isDark ? 'light' : 'dark';
-      apply(next);
-      try { localStorage.setItem(KEY, next); } catch (e) {}
+  /* ============================================================
+     スクロール出現アニメーション (IntersectionObserver)
+     ============================================================ */
+  if (!reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -32px 0px'
     });
-  })();
+
+    document.querySelectorAll('.reveal, .reveal-slow').forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal, .reveal-slow').forEach(function (el) {
+      el.classList.add('visible');
+    });
+  }
+
+  /* ============================================================
+     サイドナビ: スクロール位置でactiveを変える
+     ============================================================ */
+  var sideNavLinks = document.querySelectorAll('.side-nav a[data-section]');
+  var sectionEls   = [];
+
+  sideNavLinks.forEach(function (link) {
+    var id = link.getAttribute('data-section');
+    var el = document.getElementById(id);
+    if (el) sectionEls.push({ el: el, link: link });
+  });
+
+  var SNRAF = null;
+  function updateSideNav() {
+    SNRAF = null;
+    var scrollMid = window.scrollY + window.innerHeight * 0.4;
+    var active    = null;
+
+    sectionEls.forEach(function (item) {
+      if (item.el.offsetTop <= scrollMid) {
+        active = item;
+      }
+    });
+
+    sideNavLinks.forEach(function (l) { l.classList.remove('active'); });
+    if (active) active.link.classList.add('active');
+  }
+
+  window.addEventListener('scroll', function () {
+    if (SNRAF) return;
+    SNRAF = requestAnimationFrame(updateSideNav);
+  }, { passive: true });
+
+  updateSideNav();
+
+})();
 </script>
 
 </body>

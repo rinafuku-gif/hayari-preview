@@ -3,506 +3,1076 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>hayari — 店舗 | 山梨県上野原市から。</title>
-<link rel="stylesheet" href="styles.css">
+<title>ハヤリソーセージ — 店舗 · 山梨県上野原市から。</title>
+<meta name="description" content="ハヤリのソーセージが生まれる場所。山梨県上野原市。店舗情報・アクセス・お問い合わせ。">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ============================================================
+   TOKENS — モノクロ + 金茶ごく僅か（ダークモード廃止・単一テーマ）
+   ============================================================ */
+:root {
+  --bg:           #FFFFFF;
+  --bg-off:       #FAFAF8;
+  --bg-off2:      #F5F5F3;
+  --ink:          #1A1A1A;
+  --ink-sub:      #6F6F6D;
+  --rule:         #E6E6E3;
+  --immersion:    #141414; /* Project Story セクション専用 */
+  --immersion-sub:#2A2A28;
+  --immersion-tx: #F0F0EE;
+  --immersion-muted: #9A9A98;
+  --gold:         #B08A00;
+  --gold-light:   #D0B000;
 
-  html { scroll-behavior: smooth; }
+  --font-serif:   'Noto Serif JP', 'Yu Mincho', '游明朝', Georgia, serif;
+  --font-sans:    'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  --font-roman:   'EB Garamond', Georgia, serif;
 
-  body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: var(--font-sans-ja);
-    font-weight: 400;
-    line-height: 1.85;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
+  --track-wide:   0.25em;
+  --track-xl:     0.4em;
 
-  .wrap {
-    width: 100%;
-    max-width: 1160px;
-    margin-inline: auto;
-    padding-inline: var(--space-md);
-  }
+  --section-py:   128px;
+  --section-py-sm:80px;
+  --container:    1080px;
+  --pad-x:        48px;
+}
 
-  /* ── Shared editorial label ─────────────────────────── */
-  .eyebrow {
-    font-family: var(--font-serif-en);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .eyebrow::before {
-    content: '';
-    display: block;
-    width: 22px;
-    height: 1px;
-    background-color: currentColor;
-    flex: none;
-  }
+/* ============================================================
+   RESET + BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
 
-  /* ── Header (共通) ───────────────────────────────────── */
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 60px; }
-  .brand { display: flex; flex-direction: column; line-height: 1; text-decoration: none; padding: 6px 0; }
-  .brand-mark { font-family: var(--font-serif-en); font-size: 26px; font-weight: 500; letter-spacing: 0.01em; color: var(--text); }
-  .brand-sub { font-family: var(--font-sans-ja); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
-  .theme-toggle {
-    flex: none;
-    min-height: 44px;
-    min-width: 44px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-family: var(--font-serif-en);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    cursor: pointer;
-    background: none;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 0 12px;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-  .toggle-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent); flex: none; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
 
-  .site-nav { border-top: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
-  .site-nav::-webkit-scrollbar { display: none; }
-  .nav-list { display: flex; list-style: none; gap: 4px; min-width: max-content; }
-  .nav-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    font-family: var(--font-sans-ja);
-    font-size: 13px;
-    color: var(--text-muted);
-    text-decoration: none;
-    white-space: nowrap;
-    border-bottom: 2px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-  .nav-link:hover { color: var(--text); }
-  .nav-link[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
-  .nav-en { font-family: var(--font-serif-en); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin-left: 7px; }
-  .nav-link[aria-current="page"] .nav-en { color: var(--accent); }
+img { display: block; max-width: 100%; }
+a   { color: inherit; text-decoration: none; }
+address { font-style: normal; }
 
-  /* ── Intro ───────────────────────────────────────────── */
-  .page-intro { padding-top: var(--space-lg); padding-bottom: var(--space-lg); }
-  .intro-h1 {
-    font-family: var(--font-serif-ja);
-    font-weight: 600;
-    font-size: clamp(28px, 7vw, 48px);
-    line-height: 1.34;
-    letter-spacing: 0.01em;
-    color: var(--text);
-    margin-top: var(--space-md);
-    text-wrap: balance;
-  }
-  .intro-lead {
-    font-size: 15px;
-    line-height: 1.95;
-    color: var(--text-muted);
-    max-width: 56ch;
-    margin-top: var(--space-md);
-  }
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
 
-  /* ── Store photo ─────────────────────────────────────── */
-  .store-photo-section { padding-bottom: var(--space-lg); }
-  .image-slot {
-    position: relative;
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background-color: var(--surface);
-    background-image: repeating-linear-gradient(
-      135deg,
-      transparent 0,
-      transparent 11px,
-      var(--surface-2) 11px,
-      var(--surface-2) 12px
-    );
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .store-photo-section .image-slot { aspect-ratio: 16 / 9; }
-  .slot-frame {
-    position: absolute;
-    inset: 14px;
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    text-align: center;
-  }
-  .slot-frame code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--accent); }
-  .slot-frame span { font-family: var(--font-sans-ja); font-size: 10px; color: var(--text-muted); }
+hr.rule {
+  border: none;
+  border-top: 1px solid var(--rule);
+}
 
-  /* ── Detail grid: info + map ─────────────────────────── */
-  .store-detail { padding-bottom: var(--space-xl); }
-  .detail-grid { display: flex; flex-direction: column; gap: var(--space-md); }
+/* ============================================================
+   TYPOGRAPHY UTILS
+   ============================================================ */
+.label-sm {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+}
 
-  .section-eyebrow {
-    font-family: var(--font-serif-en);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: block;
-    margin-bottom: var(--space-sm);
-  }
+.section-num {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+}
+.section-num::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
 
-  /* info card */
-  .info-card {
-    flex: 1;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-md);
-  }
-  .info-list { list-style: none; }
-  .info-row {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding-block: var(--space-md);
-    border-bottom: 1px solid var(--border);
-  }
-  .info-row:first-child { padding-top: 0; }
-  .info-row:last-child { padding-bottom: 0; border-bottom: none; }
-  .info-label {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-  }
-  .info-label .ja {
-    font-family: var(--font-serif-ja);
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--text);
-  }
-  .info-label .en {
-    font-family: var(--font-serif-en);
-    font-size: 9px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-  .info-value {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .placeholder-box {
-    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    padding: 8px 12px;
-    background-color: var(--bg);
-  }
-  .pending-tag {
-    font-family: var(--font-serif-en);
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 3px 8px;
-    white-space: nowrap;
-  }
+.serif-heading {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.65;
+}
 
-  /* map */
-  .map-panel { flex: 1; display: flex; flex-direction: column; }
-  .map-slot {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background-color: var(--surface-2);
-    background-image:
-      repeating-linear-gradient(0deg, transparent 0, transparent 31px, var(--border) 31px, var(--border) 32px),
-      repeating-linear-gradient(90deg, transparent 0, transparent 31px, var(--border) 31px, var(--border) 32px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .map-pin {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 12px 16px;
-    text-align: center;
-  }
-  .map-pin .dot {
-    width: 10px; height: 10px; border-radius: 50%;
-    background-color: var(--accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
-  }
-  .map-pin code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 11px; letter-spacing: 0.06em; color: var(--accent); }
-  .map-pin span { font-family: var(--font-sans-ja); font-size: 10px; color: var(--text-muted); }
+/* ============================================================
+   CTA PATTERNS (ink/outline only — no color fill)
+   ============================================================ */
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-roman);
+  font-size: 11px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 4px;
+  transition: gap 0.35s ease;
+  width: fit-content;
+  min-height: 44px;
+  align-items: flex-end;
+  padding-top: 4px;
+}
+.cta-link:hover { gap: 26px; }
+.cta-link .arr { font-size: 14px; line-height: 1; }
 
-  /* ── Contact CTA ─────────────────────────────────────── */
-  .contact { padding-block: var(--space-xl); border-top: 1px solid var(--border); }
-  .contact-inner {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-lg) var(--space-md);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-md);
-  }
-  .contact-h2 {
-    font-family: var(--font-serif-ja);
-    font-weight: 600;
-    font-size: clamp(20px, 5vw, 28px);
-    line-height: 1.4;
-    color: var(--text);
-  }
-  .contact-body {
-    font-size: 14px;
-    line-height: 1.9;
-    color: var(--text-muted);
-    max-width: 52ch;
-  }
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 50px;
-    padding: 0 26px;
-    font-family: var(--font-sans-ja);
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--on-accent);
-    background-color: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
-    text-decoration: none;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-  }
-  .btn-primary:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
-  .btn-primary .arrow { transition: transform 0.18s ease; }
-  .btn-primary:hover .arrow { transform: translateX(3px); }
+.cta-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-roman);
+  font-size: 11px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--immersion-tx);
+  border-bottom: 1px solid var(--immersion-sub);
+  padding-bottom: 4px;
+  transition: gap 0.35s ease, border-color 0.2s;
+  width: fit-content;
+  min-height: 44px;
+  align-items: flex-end;
+  padding-top: 4px;
+}
+.cta-outline:hover { gap: 26px; border-color: var(--immersion-tx); }
+.cta-outline .arr { font-size: 14px; line-height: 1; }
 
-  /* ── Footer (共通) ───────────────────────────────────── */
-  .site-footer { border-top: 1px solid var(--border); background-color: var(--surface-2); padding-block: var(--space-lg); }
-  .footer-inner { display: flex; flex-direction: column; gap: var(--space-sm); }
-  .footer-mark { font-family: var(--font-serif-en); font-size: 22px; font-weight: 500; color: var(--text); }
-  .footer-note { font-size: 12px; color: var(--text-muted); line-height: 1.7; max-width: 50ch; }
-  .footer-copy { font-family: var(--font-serif-en); font-size: 10px; letter-spacing: 0.1em; color: var(--text-muted); margin-top: var(--space-xs); }
+.view-more {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  transition: color 0.2s, gap 0.35s;
+  min-height: 44px;
+  padding-bottom: 4px;
+  padding-top: 4px;
+}
+.view-more:hover { color: var(--ink); gap: 20px; }
+.view-more .arr { font-size: 12px; }
 
-  /* ── Tablet / desktop ────────────────────────────────── */
-  @media (min-width: 720px) {
-    .wrap { padding-inline: var(--space-lg); }
-    .site-nav { border-top: none; overflow: visible; }
-    .header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-lg);
-      min-height: 72px;
-    }
-    .header-row .site-nav { flex: 1; }
-    .header-row .nav-list { justify-content: flex-end; min-width: 0; }
-    .contact-inner { padding: var(--space-lg); flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-lg); }
-    .contact-inner .contact-text { flex: 1; }
-  }
+/* ============================================================
+   SCROLL ANIMATION — 「静かに立ち上がる」
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-  @media (min-width: 880px) {
-    .detail-grid { flex-direction: row; align-items: stretch; gap: var(--space-lg); }
-    .detail-grid .info-card { flex: 1 1 42%; }
-    .detail-grid .map-panel { flex: 1 1 58%; }
-    .map-panel .map-slot { aspect-ratio: auto; flex: 1; min-height: 320px; }
-  }
+/* stagger用 */
+.reveal-d1 { transition-delay: 0.10s; }
+.reveal-d2 { transition-delay: 0.20s; }
+.reveal-d3 { transition-delay: 0.30s; }
+.reveal-d4 { transition-delay: 0.40s; }
+.reveal-d5 { transition-delay: 0.50s; }
+.reveal-d6 { transition-delay: 0.60s; }
 
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; scroll-behavior: auto; }
+/* 没入帯の「空気が変わる」フェード（長め） */
+.reveal-slow {
+  opacity: 0;
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(24px);
+}
+.reveal-slow.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-slow {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
+}
+
+/* ============================================================
+   IMAGE PLACEHOLDER
+   ============================================================ */
+.img-box {
+  position: relative;
+  background: var(--bg-off);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+.img-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 11px,
+    var(--rule) 11px,
+    var(--rule) 12px
+  );
+  opacity: 0.35;
+}
+.img-box .img-tag {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  background: var(--bg);
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 200;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+/* ロゴ */
+.logo-wrap {
+  flex-shrink: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  max-width: 160px;
+  overflow: hidden;
+}
+.logo-wrap img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Nav */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+nav a {
+  font-family: var(--font-roman);
+  font-size: 11px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+nav a:hover { color: var(--ink); }
+nav a.active { color: var(--ink); border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+
+@media (max-width: 768px) {
+  .header-inner { padding: 0 24px; }
+  nav { display: none; }
+  :root { --section-py: 80px; --section-py-sm: 52px; --pad-x: 24px; }
+}
+
+/* ============================================================
+   SIDE NAV (PC only) — j-cat流 縦ナビ
+   ============================================================ */
+.side-nav {
+  position: fixed;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+}
+.side-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  opacity: 0.5;
+  transition: opacity 0.25s, color 0.25s;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+.side-nav a:hover,
+.side-nav a.active {
+  opacity: 1;
+  color: var(--ink);
+}
+.side-nav a.active::before {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 20px;
+  background: var(--gold);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 1180px) {
+  .side-nav { display: none; }
+}
+
+/* ============================================================
+   FOOTER — 白基調（j-cat準拠: フッターも白）
+   ============================================================ */
+footer {
+  background: var(--bg);
+  color: var(--ink);
+  padding: var(--section-py) 0 72px;
+  border-top: 1px solid var(--rule);
+}
+
+.footer-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 64px;
+  padding-bottom: 72px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 52px;
+}
+
+.footer-logo-wrap { height: 26px; margin-bottom: 24px; }
+.footer-logo-wrap img { height: 100%; width: auto; }
+
+.footer-tagline {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 0.07em;
+  color: var(--ink-sub);
+}
+
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 140px);
+  gap: 14px 40px;
+  list-style: none;
+}
+.footer-nav a {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  transition: color 0.2s;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.footer-nav a:hover { color: var(--ink); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-copy {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-wide);
+  color: var(--ink-sub);
+}
+.footer-addr {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-sub);
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .footer-inner { padding: 0 24px; }
+  .footer-top { flex-direction: column; gap: 48px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .footer-addr { text-align: left; }
+}
+
+/* ============================================================
+   MISC
+   ============================================================ */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+
+/* ============================================================
+   STORE PAGE — ページ固有スタイル
+   ============================================================ */
+
+/* ── ページヒーロー（静かなfade-in） ────────────────────── */
+.store-hero {
+  padding-top: 64px; /* header offset */
+  padding-bottom: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.store-hero-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--section-py) var(--pad-x);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 96px;
+  align-items: center;
+}
+
+.store-hero-text {
+  /* フェードイン — JSでvisibleクラスが付く */
+}
+
+.store-hero-eyebrow {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+.store-hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.store-hero-h1 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(28px, 3.5vw, 48px);
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin-bottom: 32px;
+}
+
+.store-hero-lead {
+  font-size: 13px;
+  line-height: 2.1;
+  color: var(--ink-sub);
+  max-width: 40ch;
+}
+
+/* ヒーロー右: 写真プレースホルダ */
+.store-hero-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  position: relative;
+  background: var(--bg-off);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+.store-hero-img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 11px,
+    var(--rule) 11px,
+    var(--rule) 12px
+  );
+  opacity: 0.35;
+}
+.store-hero-img .img-tag {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  background: var(--bg);
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+}
+
+@media (max-width: 768px) {
+  .store-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 52px;
+    padding: var(--section-py-sm) var(--pad-x);
+  }
+  .store-hero-img { max-width: 100%; }
+}
+
+/* ── § 01 店舗情報 (Definition table) ───────────────────── */
+.section-info {
+  padding: var(--section-py) 0;
+  background: var(--bg-off);
+  border-bottom: 1px solid var(--rule);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 96px;
+  align-items: start;
+}
+
+.info-sidebar {
+  position: sticky;
+  top: 88px;
+}
+
+.info-sidebar .section-num { margin-bottom: 20px; }
+
+.info-sidebar-h2 {
+  font-size: clamp(20px, 2.2vw, 28px);
+  margin-top: 0;
+}
+
+/* 定義リスト風テーブル */
+.def-list {
+  list-style: none;
+}
+
+.def-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.def-row:first-child { border-top: 1px solid var(--rule); }
+
+.def-label {
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: var(--track-xl);
+  text-transform: uppercase;
+  color: var(--ink-sub);
+  padding-top: 2px;
+}
+.def-label-ja {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-sub);
+  display: block;
+  margin-top: 4px;
+}
+
+.def-value {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink-sub);
+}
+
+/* プレースホルダ枠 */
+.ph-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-roman);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-sub);
+  border: 1px dashed var(--rule);
+  padding: 8px 14px;
+  background: var(--bg);
+}
+
+.ph-tag {
+  font-family: var(--font-roman);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--rule);
+  padding: 3px 8px;
+  white-space: nowrap;
+  display: inline-block;
+  margin-top: 6px;
+}
+
+@media (max-width: 768px) {
+  .info-grid { grid-template-columns: 1fr; gap: 40px; }
+  .info-sidebar { position: static; }
+  .def-row { grid-template-columns: 100px 1fr; gap: 16px; }
+}
+
+/* ── § 02 地図 ───────────────────────────────────────────── */
+.section-map {
+  padding: var(--section-py) 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.map-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+.map-text {
+  padding: 0 80px 0 0;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+
+.map-access-note {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--ink-sub);
+}
+
+.map-slot {
+  width: 100%;
+  min-height: 320px;
+  background: var(--bg-off2);
+  border: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px),
+    repeating-linear-gradient(90deg, transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+}
+
+.map-panel {
+  padding: 0 0 0 80px;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-pin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 20px 28px;
+  text-align: center;
+}
+.map-pin-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(176,138,0,0.15);
+}
+.map-pin-label {
+  font-family: var(--font-roman);
+  font-size: 10px;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.map-pin-sub {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  color: var(--ink-sub);
+}
+
+@media (max-width: 768px) {
+  .map-wrap { grid-template-columns: 1fr; }
+  .map-text { padding: 0 0 52px; border-right: none; border-bottom: 1px solid var(--rule); }
+  .map-panel { padding: 52px 0 0; }
+  .map-slot { min-height: 240px; }
+}
+
+/* ── § 03 お問い合わせ ───────────────────────────────────── */
+.section-contact {
+  padding: var(--section-py) 0;
+  background: var(--bg-off);
+  border-bottom: 1px solid var(--rule);
+}
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 80px;
+  align-items: center;
+}
+
+.contact-h2 {
+  font-size: clamp(24px, 2.8vw, 38px);
+  margin: 20px 0 20px;
+}
+
+.contact-body {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--ink-sub);
+  max-width: 44ch;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .contact-inner { grid-template-columns: 1fr; gap: 44px; }
+}
 </style>
 </head>
+
 <body>
 
-<header class="site-header">
-  <div class="wrap header-row">
-    <div class="header-inner">
-      <a href="index.html" class="brand" aria-label="hayari ホーム">
-        <span class="brand-mark">hayari</span>
-        <span class="brand-sub">Natural Craft Sausage</span>
-      </a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="ライト・ダーク切替">
-        <span class="toggle-dot" aria-hidden="true"></span>
-        <span id="themeLabel">Dark</span>
-      </button>
-    </div>
-    <nav class="site-nav" aria-label="メインナビゲーション">
-      <ul class="nav-list">
-        <li><a class="nav-link" href="index.html">Home</a></li>
-        <li><a class="nav-link" href="products.html">商品<span class="nav-en">Products</span></a></li>
-        <li><a class="nav-link" href="craft.html">こだわり<span class="nav-en">Craft</span></a></li>
-        <li><a class="nav-link" href="story.html">物語<span class="nav-en">Story</span></a></li>
-        <li><a class="nav-link" href="#" aria-current="page">店舗<span class="nav-en">Store</span></a></li>
-      </ul>
+<!-- サイドナビ (PC only) -->
+<nav class="side-nav" aria-label="セクションナビゲーション">
+  <li><a href="#info" data-section="info">Info</a></li>
+  <li><a href="#map" data-section="map">Map</a></li>
+  <li><a href="#contact" data-section="contact">Contact</a></li>
+</nav>
+
+<!-- ============================================================
+     HEADER（v3 verbatim — アクティブなし: storeはナビ5項目に対応なし）
+     ============================================================ -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo-wrap" aria-label="ハヤリソーセージ トップへ">
+      <img src="assets/logo-wordmark.png"
+           alt="ハヤリソーセージ"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <span style="display:none; font-family: \'EB Garamond\', Georgia, serif; font-size:14px; letter-spacing:0.05em; color:var(--ink); align-items:center;">
+        hayari sausage
+      </span>
+    </a>
+
+    <nav aria-label="メインナビゲーション">
+      <a href="index.html">Home</a>
+      <a href="products.html">商品</a>
+      <a href="craft.html">こだわり</a>
+      <a href="story.html">物語</a>
+      <a href="store.html" class="active" aria-current="page">店舗</a>
     </nav>
   </div>
 </header>
 
+<!-- ============================================================
+     MAIN
+     ============================================================ -->
 <main>
 
-  <!-- ── Intro ── -->
-  <section class="page-intro">
-    <div class="wrap">
-      <span class="eyebrow">Store · 店舗</span>
-      <h1 class="intro-h1">山梨県上野原市から。</h1>
-      <p class="intro-lead">ハヤリのソーセージが生まれる場所は、山梨県上野原市です。店舗の詳細は、現在準備を進めています。住所・営業時間・アクセスは、確定し次第こちらでお知らせします。</p>
+<!-- ── ページヒーロー: 「山梨県上野原市から。」（村上原文） ── -->
+<section class="store-hero" id="hero" aria-labelledby="store-h1">
+  <div class="store-hero-inner">
+
+    <div class="store-hero-text">
+      <p class="store-hero-eyebrow reveal">Store · 店舗</p>
+      <h1 class="serif-heading store-hero-h1 reveal reveal-d1" id="store-h1">
+        山梨県上野原市から。
+      </h1>
+      <p class="store-hero-lead reveal reveal-d2">
+        ハヤリのソーセージが生まれる場所は、山梨県上野原市です。店舗の詳細は、現在準備を進めています。住所・営業時間・アクセスは、確定し次第こちらでお知らせします。
+      </p>
     </div>
-  </section>
 
-  <!-- ── Store photo ── -->
-  <section class="store-photo-section">
-    <div class="wrap">
-      <figure class="image-slot" aria-label="店舗写真プレースホルダ">
-        <div class="slot-frame"><code>[ store-photo ]</code><span>店舗外観・店内カット — 確定後に差し替え</span></div>
-      </figure>
+    <div class="store-hero-img reveal reveal-d2" role="img" aria-label="店舗外観写真プレースホルダ">
+      <span class="img-tag">store · exterior</span>
     </div>
-  </section>
 
-  <!-- ── Detail: info + map ── -->
-  <section class="store-detail">
-    <div class="wrap detail-grid">
+  </div>
+</section>
 
-      <div class="info-card">
-        <span class="section-eyebrow">Information · 店舗情報</span>
-        <ul class="info-list">
-          <li class="info-row">
-            <div class="info-label"><span class="ja">住所</span><span class="en">Address</span></div>
-            <div class="info-value">
-              <span class="placeholder-box">[ 店舗住所 ]</span>
-              <span class="pending-tag">確定後に差し替え</span>
-            </div>
-          </li>
-          <li class="info-row">
-            <div class="info-label"><span class="ja">営業時間</span><span class="en">Hours</span></div>
-            <div class="info-value">
-              <span class="placeholder-box">[ 営業時間・定休日 ]</span>
-              <span class="pending-tag">確定後に差し替え</span>
-            </div>
-          </li>
-          <li class="info-row">
-            <div class="info-label"><span class="ja">アクセス</span><span class="en">Access</span></div>
-            <div class="info-value">
-              <span class="placeholder-box">[ 最寄駅・お車でのアクセス ]</span>
-              <span class="pending-tag">確定後に差し替え</span>
-            </div>
-          </li>
-        </ul>
+<!-- ── § 01 店舗情報 ─────────────────────────────────────── -->
+<section class="section-info" id="info" aria-labelledby="info-h2">
+  <div class="container">
+    <div class="info-grid">
+
+      <div class="info-sidebar reveal">
+        <p class="section-num">01 &nbsp;—&nbsp; Information</p>
+        <h2 class="serif-heading info-sidebar-h2" id="info-h2" style="margin-top: 20px;">
+          店舗情報
+        </h2>
+      </div>
+
+      <ul class="def-list reveal reveal-d1">
+        <li class="def-row">
+          <div class="def-label">
+            Address
+            <span class="def-label-ja">住所</span>
+          </div>
+          <div class="def-value">
+            <span class="ph-box">[ 店舗住所 ]</span>
+            <span class="ph-tag">確定後に差し替え</span>
+          </div>
+        </li>
+        <li class="def-row">
+          <div class="def-label">
+            Hours
+            <span class="def-label-ja">営業時間</span>
+          </div>
+          <div class="def-value">
+            <span class="ph-box">[ 営業時間 ]</span>
+            <span class="ph-tag">確定後に差し替え</span>
+          </div>
+        </li>
+        <li class="def-row">
+          <div class="def-label">
+            Closed
+            <span class="def-label-ja">定休日</span>
+          </div>
+          <div class="def-value">
+            <span class="ph-box">[ 定休日 ]</span>
+            <span class="ph-tag">確定後に差し替え</span>
+          </div>
+        </li>
+        <li class="def-row">
+          <div class="def-label">
+            Access
+            <span class="def-label-ja">アクセス</span>
+          </div>
+          <div class="def-value">
+            <span class="ph-box">[ 最寄駅・お車でのアクセス ]</span>
+            <span class="ph-tag">確定後に差し替え</span>
+          </div>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── § 02 地図 ─────────────────────────────────────────── -->
+<section class="section-map" id="map" aria-labelledby="map-h2">
+  <div class="container">
+    <div class="map-wrap">
+
+      <div class="map-text">
+        <p class="section-num reveal">02 &nbsp;—&nbsp; Map</p>
+        <h2 class="serif-heading reveal reveal-d1" id="map-h2"
+            style="font-size: clamp(20px,2.2vw,28px); margin-top: 0;">
+          山梨県上野原市
+        </h2>
+        <p class="map-access-note reveal reveal-d2">
+          最寄駅・お車でのアクセスなど、詳細は確定し次第こちらでお知らせします。上野原市という事実のみ確定しています。
+        </p>
       </div>
 
       <div class="map-panel">
-        <span class="section-eyebrow">Map · 地図</span>
-        <div class="map-slot" role="img" aria-label="地図プレースホルダ">
-          <div class="map-pin">
-            <span class="dot" aria-hidden="true"></span>
-            <code>[ map ]</code>
-            <span>地図を埋め込み — 確定後に差し替え</span>
+        <div class="map-slot reveal reveal-d1" role="img" aria-label="地図プレースホルダ — 確定後に差し替え">
+          <div class="map-pin-card">
+            <span class="map-pin-dot" aria-hidden="true"></span>
+            <span class="map-pin-label">[ map ]</span>
+            <span class="map-pin-sub">地図を埋め込み — 確定後に差し替え</span>
           </div>
         </div>
       </div>
 
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── Contact CTA ── -->
-  <section class="contact">
-    <div class="wrap">
-      <div class="contact-inner">
-        <div class="contact-text">
-          <h2 class="contact-h2">お問い合わせ</h2>
-          <p class="contact-body">ご来店のご予約や、お取り扱い・卸についてのご相談は、お問い合わせよりお受けしています。確定したご案内が整い次第、こちらでもお知らせします。</p>
-        </div>
-        <a class="btn-primary" href="#">お問い合わせ<span class="arrow" aria-hidden="true">→</span></a>
+<!-- ── § 03 お問い合わせ（村上原文保持） ─────────────────── -->
+<section class="section-contact" id="contact" aria-labelledby="contact-h2">
+  <div class="container">
+    <div class="contact-inner">
+
+      <div>
+        <p class="section-num reveal">03 &nbsp;—&nbsp; Contact</p>
+        <h2 class="serif-heading contact-h2 reveal reveal-d1" id="contact-h2">
+          お問い合わせ
+        </h2>
+        <p class="contact-body reveal reveal-d2">
+          ご来店のご予約や、お取り扱い・卸についてのご相談は、お問い合わせよりお受けしています。確定したご案内が整い次第、こちらでもお知らせします。
+        </p>
       </div>
+
+      <div class="contact-actions reveal reveal-d2">
+        <a href="[問い合わせ先]" class="cta-link" aria-label="お問い合わせへ">
+          お問い合わせ <span class="arr" aria-hidden="true">→</span>
+        </a>
+        <a href="index.html" class="view-more" aria-label="ホームへ戻る">
+          ホームへ <span class="arr" aria-hidden="true">→</span>
+        </a>
+      </div>
+
     </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <span class="footer-mark">hayari</span>
-    <p class="footer-note">世界の食卓を、職人の手で。引き算でつくる自然派ソーセージ。山梨県上野原市より。</p>
-    <span class="footer-copy">© 2026 hayari — Natural Craft Sausage</span>
+<!-- ============================================================
+     FOOTER（v3 verbatim）
+     ============================================================ -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+
+    <div class="footer-top reveal-slow">
+      <div>
+        <div class="footer-logo-wrap">
+          <img src="assets/logo-wordmark.png"
+               alt="ハヤリソーセージ"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span style="display:none; font-family: \'EB Garamond\', Georgia, serif; font-size:14px; letter-spacing:0.05em; color:var(--ink); align-items:center;">
+        hayari sausage
+      </span>
+        </div>
+        <p class="footer-tagline">世界の食卓を、職人の手で。</p>
+      </div>
+
+      <nav aria-label="フッターナビゲーション">
+        <ul class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">商品</a></li>
+          <li><a href="craft.html">こだわり</a></li>
+          <li><a href="story.html">物語</a></li>
+          <li><a href="store.html">店舗</a></li>
+          <li><a href="store.html#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Hayari Sausage. All rights reserved.</p>
+      <address class="footer-addr">
+        山梨県上野原市 &nbsp;·&nbsp; Uenohara, Yamanashi
+      </address>
+    </div>
+
   </div>
 </footer>
 
+<!-- ============================================================
+     SCRIPTS（v3 verbatim: スクロール出現 + サイドナビ。ヒーロー拡大JSは不要）
+     ============================================================ -->
 <script>
-  (function () {
-    var root = document.documentElement;
-    var btn = document.getElementById('themeToggle');
-    var label = document.getElementById('themeLabel');
-    var KEY = 'hayari-theme';
+(function () {
+  'use strict';
 
-    function apply(theme) {
-      if (theme === 'dark') {
-        root.setAttribute('data-theme', 'dark');
-        label.textContent = 'Light';
-      } else {
-        root.removeAttribute('data-theme');
-        label.textContent = 'Dark';
-      }
-    }
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (saved === 'dark' || saved === 'light') {
-      apply(saved);
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      apply('dark');
-    } else {
-      apply('light');
-    }
-
-    btn.addEventListener('click', function () {
-      var isDark = root.hasAttribute('data-theme');
-      var next = isDark ? 'light' : 'dark';
-      apply(next);
-      try { localStorage.setItem(KEY, next); } catch (e) {}
+  /* ============================================================
+     スクロール出現アニメーション (IntersectionObserver)
+     ============================================================ */
+  if (!reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -32px 0px'
     });
-  })();
+
+    document.querySelectorAll('.reveal, .reveal-slow').forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal, .reveal-slow').forEach(function (el) {
+      el.classList.add('visible');
+    });
+  }
+
+  /* ============================================================
+     サイドナビ: スクロール位置でactiveを変える
+     ============================================================ */
+  var sideNavLinks = document.querySelectorAll('.side-nav a[data-section]');
+  var sectionEls   = [];
+
+  sideNavLinks.forEach(function (link) {
+    var id = link.getAttribute('data-section');
+    var el = document.getElementById(id);
+    if (el) sectionEls.push({ el: el, link: link });
+  });
+
+  var SNRAF = null;
+  function updateSideNav() {
+    SNRAF = null;
+    var scrollMid = window.scrollY + window.innerHeight * 0.4;
+    var active    = null;
+
+    sectionEls.forEach(function (item) {
+      if (item.el.offsetTop <= scrollMid) {
+        active = item;
+      }
+    });
+
+    sideNavLinks.forEach(function (l) { l.classList.remove('active'); });
+    if (active) active.link.classList.add('active');
+  }
+
+  window.addEventListener('scroll', function () {
+    if (SNRAF) return;
+    SNRAF = requestAnimationFrame(updateSideNav);
+  }, { passive: true });
+
+  updateSideNav();
+
+})();
 </script>
 
 </body>
