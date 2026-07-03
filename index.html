@@ -508,16 +508,13 @@ nav a.active { color: var(--ink); border-bottom: 1px solid var(--gold); padding-
 
   overflow: hidden;
 
-  /* スクロール連動拡大: CSS Scroll-driven Animations */
-  animation: heroCardExpand linear both;
-  animation-timeline: scroll(root);
-  /* スクロール 0〜60% の間で拡大（ヒーロー220vhの前半を使う） */
-  animation-range: 0% 55%;
-
-  /* フォールバック時はJS側でクラスを付ける */
-  transition: width 0.28s cubic-bezier(0.4,0,0.2,1),
-              height 0.28s cubic-bezier(0.4,0,0.2,1),
-              border-radius 0.28s cubic-bezier(0.4,0,0.2,1);
+  /* スクロール連動拡大: JS rAF で管理（下記 <script> 参照）
+     CSS scroll-driven animation (animation-timeline: scroll(root)) は
+     ページ全体の scroll 進捗 0-100% を基準にするため、
+     ページが長くなると animation-range 0%-55% がヒーロー区間の外になり
+     sticky 解除時点で full-bleed まで届かない → JS で管理する。
+     CSS transition も廃止（rAF と干渉してラグが生じるため）。 */
+  border-radius: 2px; /* JS が 2→0 にアニメーション。ページ読込直後の初期値 */
 }
 
 @keyframes heroCardExpand {
@@ -1896,132 +1893,148 @@ footer {
 (function () {
   'use strict';
 
-  /* ============================================================
-     ヒーロー: スクロール連動カード拡大
-     CSS scroll-driven animations が使えない場合の JS フォールバック
-     ============================================================ */
-
   var heroCard       = document.getElementById('heroCard');
   var heroOverlay    = document.getElementById('heroOverlayText');
   var scrollArea     = document.querySelector('.hero-scroll-area');
   var reduced        = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* クロスフェード対象要素（full-bleed 時に縦見出し類をフェードアウト） */
+  var heroVertLeft   = document.querySelector('.hero-vert-left');
+  var heroVertRight  = document.querySelector('.hero-vert-right');
+  var heroScrollInd  = document.querySelector('.hero-scroll-ind');
+  var heroLocation   = document.querySelector('.hero-location');
 
-  /* scroll-driven animations サポート確認 */
-  var supportsScrollDriven = CSS.supports('animation-timeline', 'scroll()');
+  /* ============================================================
+     ヒーロー: スクロール連動カード拡大 — JS rAF 実装
+     ─ CSS scroll-driven animation (scroll(root)) を廃止した理由 ─
+       animation-range: 0% 55% は「ページ全体スクロール長の 0-55% 区間」を意味する。
+       ページが長いと 55% 地点がヒーロー区間（sticky 解除点 ≈ 121vh）を大幅に超え、
+       sticky が解除される時点でズームが full-bleed まで届かない。
+       また CSS.supports('animation-timeline','scroll()') = true の
+       モダンブラウザでは旧 JS フォールバックが一切動かない。
+     ─ 修正後の終点計算（stickyEndPx）─
+       stickyEndPx = scrollArea の document 絶対上端 + scrollArea 高さ − ビューポート高さ
+       例: header=64px, 220vh scroll-area, 900px viewport →
+           stickyEndPx = 64 + (220−100)×9 = 64 + 1080 = 1144px
+       progress = clamp(scrollY / stickyEndPx, 0, 1)
+       → scrollY が stickyEndPx に達した瞬間に progress=1 = full-bleed。
+          sticky もこの scrollY で同時に解除され、演出が完成してから下に流れる。
+     ============================================================ */
 
   if (!reduced) {
+    /* sticky 解除点をキャッシュ */
+    var stickyEndPx = 1;
 
-    if (!supportsScrollDriven) {
-      /* === フォールバック: scroll イベント + transform ===
-         仕様書参照: IntersectionObserver トリガー型が本命パターン
-         実装: スクロール量に応じて width/height を直接計算して変化させる */
+    function cacheStickyEnd() {
+      if (!scrollArea) { stickyEndPx = window.innerHeight * 1.2; return; }
+      /* window.scrollY + getBoundingClientRect().top = 要素の document 絶対上端
+         （= absTop − scrollY + scrollY = absTop で scrollY 非依存） */
+      var absTop = window.scrollY + scrollArea.getBoundingClientRect().top;
+      stickyEndPx = Math.max(1, absTop + scrollArea.offsetHeight - window.innerHeight);
+    }
+    cacheStickyEnd();
+    window.addEventListener('resize', cacheStickyEnd, { passive: true });
 
-      var heroScrollAreaHeight = 0;
-
-      function updateHeroScrollAreaHeight() {
-        heroScrollAreaHeight = scrollArea ? scrollArea.offsetHeight : window.innerHeight * 2.2;
-      }
-      updateHeroScrollAreaHeight();
-      window.addEventListener('resize', updateHeroScrollAreaHeight, { passive: true });
-
-      /* モバイルかどうかで初期サイズを変える */
-      function isMobile() { return window.innerWidth <= 768; }
-
-      function lerp(a, b, t) { return a + (b - a) * t; }
-      function clamp01(v) { return Math.max(0, Math.min(1, v)); }
-
-      /* easing: cubic-bezier(0.4, 0, 0.2, 1) の近似 */
-      function ease(t) {
-        /* ease-in-out cubic */
-        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      }
-
-      var IS_FULLSCREEN = false;
-      var RAF_ID = null;
-
-      function updateHero() {
-        RAF_ID = null;
-        var scrollY   = window.scrollY;
-        var heroH     = heroScrollAreaHeight;
-        /* スクロール 0〜(heroH * 0.55) の範囲でアニメーション */
-        var progress  = clamp01(scrollY / (heroH * 0.55));
-        var eased     = ease(progress);
-
-        var startW = isMobile() ? 60 : 29;  /* vw */
-        var startH = isMobile() ? 32 : 28;  /* vh */
-        var endW   = 100;
-        var endH   = 100;
-
-        var currentW  = lerp(startW, endW, eased);
-        var currentH  = lerp(startH, endH, eased);
-        var radius    = lerp(2, 0, eased);
-
-        heroCard.style.width        = currentW + 'vw';
-        heroCard.style.height       = currentH + 'vh';
-        heroCard.style.borderRadius = radius + 'px';
-
-        /* フルスクリーン判定: 95%以上で判定 */
-        var nearFull = eased > 0.95;
-        if (nearFull && !IS_FULLSCREEN) {
-          IS_FULLSCREEN = true;
-          heroOverlay.classList.add('visible');
-          heroOverlay.setAttribute('aria-hidden', 'false');
-        } else if (!nearFull && IS_FULLSCREEN) {
-          IS_FULLSCREEN = false;
-          heroOverlay.classList.remove('visible');
-          heroOverlay.setAttribute('aria-hidden', 'true');
-        }
-      }
-
-      function onScroll() {
-        if (RAF_ID) return;
-        RAF_ID = requestAnimationFrame(updateHero);
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      updateHero(); /* 初期状態 */
-
-    } else {
-      /* === CSS scroll-driven animations が有効な場合 ===
-         CSS側のアニメーションに任せ、JSはオーバーレイ表示のみ担当 */
-
-      var RAF_SD_ID = null;
-      var IS_FULLSCREEN_SD = false;
-
-      function checkFullscreenSD() {
-        RAF_SD_ID = null;
-        var rect = heroCard.getBoundingClientRect();
-        /* カードが画面幅の95%以上 = フルスクリーン判定 */
-        var ratio = rect.width / window.innerWidth;
-        var nearFull = ratio > 0.94;
-        if (nearFull !== IS_FULLSCREEN_SD) {
-          IS_FULLSCREEN_SD = nearFull;
-          if (nearFull) {
-            heroOverlay.classList.add('visible');
-            heroOverlay.setAttribute('aria-hidden', 'false');
-          } else {
-            heroOverlay.classList.remove('visible');
-            heroOverlay.setAttribute('aria-hidden', 'true');
-          }
-        }
-      }
-
-      function onScrollSD() {
-        if (RAF_SD_ID) return;
-        RAF_SD_ID = requestAnimationFrame(checkFullscreenSD);
-      }
-
-      window.addEventListener('scroll', onScrollSD, { passive: true });
+    function isMobile()  { return window.innerWidth <= 768; }
+    function lerp(a,b,t) { return a + (b - a) * t; }
+    function clamp01(v)  { return Math.max(0, Math.min(1, v)); }
+    /* easing: ease-in-out cubic の近似 */
+    function ease(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     }
 
+    var IS_FULLSCREEN = false;
+    var RAF_ID = null;
+    /* CSS animation (heroTextIn forwards) は CSS Cascade 上で Normal Author より強い。
+       inline style で opacity を上書きするには animation をキャンセルしてから行う。
+       このフラグで「一度だけキャンセル」するタイミングを管理する。 */
+    var vertAnimCancelled = false;
+
+    function updateHero() {
+      RAF_ID = null;
+      var progress = clamp01(window.scrollY / stickyEndPx);
+      var eased    = ease(progress);
+      var mob      = isMobile();
+
+      /* progress=1 (scrollY=stickyEndPx) でカードが 100vw/100vh に到達し
+         sticky 内を full-bleed で覆う。overflow:hidden により header の下から
+         viewport 下端まで完全に埋まる。 */
+      heroCard.style.width        = lerp(mob ? 60 : 29, 100, eased) + 'vw';
+      heroCard.style.height       = lerp(mob ? 32 : 28, 100, eased) + 'vh';
+      heroCard.style.borderRadius = lerp(2, 0, eased) + 'px';
+
+      /* ── クロスフェード: 縦見出し → オーバーレイテキスト ──────────────
+         eased 0.50→0.90: 縦見出し/location を opacity 1→0
+         eased 0.78〜:    オーバーレイ visible 化（CSS 0.7s transition でフェードイン）
+         eased 0.78-0.90 区間: 両者が並走し自然なクロスフェードになる
+
+         ★ CSS Cascade の挙動:
+           `heroTextIn` は `animation-fill-mode: forwards` を持つため、
+           animation 完了後も opacity:1 が Animation 宣言レベルで維持される。
+           Animation 宣言は Normal Author (inline style) より強いため、
+           `element.style.opacity` だけでは上書きできない。
+           → eased>=0.5 の初回に `el.style.animation = 'none'` でキャンセルし、
+             直後に `el.style.opacity = '1'` を同期設定（フラッシュなし）。
+             以降は inline style が勝ち、JS で opacity を自由に制御できる。
+         ───────────────────────────────────────────────────────────── */
+      /* va: eased<=0.5 → 1、eased=0.90 → 0 */
+      var va = clamp01(1 - (eased - 0.5) / 0.40);
+
+      if (!vertAnimCancelled && eased >= 0.5) {
+        /* フェードゾーン初入: CSS animation を一括キャンセルし opacity=1 を先行セット */
+        [heroVertLeft, heroVertRight].forEach(function(el) {
+          if (!el) return;
+          el.style.animation = 'none'; /* forwards fill-mode 解除 */
+          el.style.opacity   = '1';    /* 同フレーム内で inline 1 をセット（flash防止）*/
+        });
+        if (heroLocation) { heroLocation.style.opacity = '0.4'; }
+        vertAnimCancelled = true;
+      }
+
+      if (vertAnimCancelled) {
+        /* JS が opacity を全制御 — eased<0.5 の時は va=1 なので scroll-back でも安全 */
+        if (heroVertLeft)  heroVertLeft.style.opacity  = va;
+        if (heroVertRight) heroVertRight.style.opacity  = va;
+        if (heroLocation)  heroLocation.style.opacity   = va * 0.4;
+      }
+      /* scroll-ind は animation-fill-mode なし → inline style が直接効く
+         CSS opacity:0.5 → eased 0→0.45 でゼロへ */
+      if (heroScrollInd) heroScrollInd.style.opacity = clamp01(1 - eased / 0.45) * 0.5;
+
+      /* オーバーレイ: eased 0.78 以上で visible 化
+         この時点で縦見出しは va≈0.30 まで薄まっており、クロスフェードになる */
+      var nearFull = eased > 0.78;
+      if (nearFull !== IS_FULLSCREEN) {
+        IS_FULLSCREEN = nearFull;
+        heroOverlay.classList.toggle('visible', nearFull);
+        heroOverlay.setAttribute('aria-hidden', String(!nearFull));
+      }
+    }
+
+    function onScroll() {
+      if (!RAF_ID) RAF_ID = requestAnimationFrame(updateHero);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    updateHero(); /* 初期状態をセット */
+
   } else {
-    /* reduced-motion: カード縮退・テキスト即表示 */
-    heroCard.style.width         = '60vw';
-    heroCard.style.height        = '52vh';
-    heroCard.style.borderRadius  = '2px';
-    heroCard.style.animation     = 'none';
+    /* prefers-reduced-motion: カード縮退・オーバーレイ即表示・縦見出し非表示
+       スクロールアニメーションが動かないためオーバーレイと縦見出しが同時表示になる。
+       重なりを避けるため縦見出し類を opacity 0 に固定する。 */
+    heroCard.style.width        = '60vw';
+    heroCard.style.height       = '52vh';
+    heroCard.style.borderRadius = '2px';
     heroOverlay.classList.add('visible');
     heroOverlay.setAttribute('aria-hidden', 'false');
+    /* CSS animation (heroTextIn forwards) をキャンセルしてから opacity=0 をセット
+       animation: none → opacity: 0 の順で同期設定することでフラッシュを防ぐ */
+    [heroVertLeft, heroVertRight].forEach(function(el) {
+      if (!el) return;
+      el.style.animation = 'none';
+      el.style.opacity   = '0';
+    });
+    if (heroScrollInd) heroScrollInd.style.opacity = '0';
+    if (heroLocation)  heroLocation.style.opacity  = '0';
   }
 
   /* ============================================================
